@@ -32,6 +32,7 @@
    <link href="https://fonts.googleapis.com/css2?family=Lobster&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
    <link rel="stylesheet" href="/css/style.css" />
+   <link rel="stylesheet" href="/css/neural-viz.css" />
 
    <script>
       (function() {
@@ -538,6 +539,10 @@
             <h2 class="section-heading"><i class="fas fa-robot" aria-hidden="true"></i> Liq AI Bot V3.2 · 3-Seed Oylama &amp; Canlı Sinyaller (5M Kapalı Mum)</h2>
             <div id="bots-container" class="two-col-grid"></div>
 
+            <!-- İnteraktif Nöral Ağ & Karar Ormanı Görselleştirmesi -->
+            <h2 class="section-heading"><i class="fas fa-diagram-project" aria-hidden="true"></i> Nöral Ağ &amp; Karar Ormanı Mimarisi (2.83M Parametre · 10.800 Ağaç)</h2>
+            <div id="neural-viz-root"></div>
+
             <!-- Son İşlemler Tablosu -->
             <h2 class="section-heading"><i class="fas fa-receipt" aria-hidden="true"></i> Son Alım-Satım İşlemleri</h2>
             <div class="dash-card" style="padding: 0; overflow: hidden;">
@@ -628,6 +633,7 @@
    </button>
 
    <script src="/js/app.js" defer></script>
+   <script src="/js/neural-viz.js"></script>
    <script>
       (function() {
          const API_URL = "https://agy.keremuysal.com/api/public/status";
@@ -960,6 +966,7 @@
                renderRiskBadges(tr.risk_config);
                renderPositions(tr.positions);
                renderBots(tr.bots);
+               if (window.LiqNeuralViz) window.LiqNeuralViz.updateLive(tr.bots);
                renderTrades(tr.recent_trades);
                renderServer(data.server);
             } catch (err) {
@@ -970,6 +977,7 @@
             }
          }
 
+         if (window.LiqNeuralViz) window.LiqNeuralViz.init("neural-viz-root", { lang: "tr" });
          document.getElementById("refresh-btn").addEventListener("click", loadStatus);
          document.addEventListener("visibilitychange", function() {
             if (!document.hidden) loadStatus();

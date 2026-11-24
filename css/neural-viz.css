@@ -1,0 +1,253 @@
+/* ==========================================================================
+   Liq AI Bot V3.2 — Interactive Neural Network & Decision Forest Visualizer
+   Shared bilingual stylesheet for status.html & en/status.html
+   ========================================================================== */
+
+.nn-viz-card {
+   /* Defer off-screen rendering & hook contentvisibilityautostatechange */
+   content-visibility: auto;
+   contain-intrinsic-size: auto none auto 540px;
+   margin-bottom: 28px;
+}
+
+.nn-viz-toolbar {
+   display: flex;
+   flex-wrap: wrap;
+   align-items: center;
+   justify-content: space-between;
+   gap: 10px 14px;
+   padding-bottom: 14px;
+   margin-bottom: 14px;
+   border-bottom: 1px solid var(--border-light, rgba(128, 128, 128, 0.2));
+}
+
+.nn-viz-controls {
+   display: flex;
+   flex-wrap: wrap;
+   align-items: center;
+   gap: 10px 14px;
+}
+
+.nn-viz-field {
+   display: inline-flex;
+   align-items: center;
+   gap: 8px;
+   font-size: 0.8rem;
+   font-weight: 600;
+   color: var(--text-muted, #596780);
+}
+
+.nn-viz-select {
+   font-family: inherit;
+   font-size: 0.8rem;
+   font-weight: 600;
+   padding: 6px 10px;
+   border-radius: 8px;
+   border: 1px solid var(--border-light, rgba(128, 128, 128, 0.25));
+   background: var(--background-dark, #f8fafc);
+   color: var(--text-dark, #111827);
+   cursor: pointer;
+}
+
+[data-theme="dark"] .nn-viz-select {
+   background: #0f172a;
+   color: #f3f4f6;
+}
+
+.nn-viz-right {
+   display: flex;
+   flex-wrap: wrap;
+   align-items: center;
+   gap: 10px;
+}
+
+.nn-viz-badge {
+   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+   font-variant-numeric: tabular-nums;
+   font-size: 0.78rem;
+   font-weight: 600;
+   color: var(--text-muted, #596780);
+}
+
+.nn-viz-btn {
+   display: inline-flex;
+   align-items: center;
+   gap: 6px;
+   padding: 6px 12px;
+   border-radius: 8px;
+   border: 1px solid var(--border-light, rgba(128, 128, 128, 0.28));
+   background: var(--background-dark, #f8fafc);
+   color: var(--text-dark, #111827);
+   font-family: inherit;
+   font-size: 0.8rem;
+   font-weight: 700;
+   cursor: pointer;
+   transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+[data-theme="dark"] .nn-viz-btn {
+   background: #0f172a;
+   color: #f3f4f6;
+}
+
+.nn-viz-btn:hover {
+   border-color: var(--primary-color, #fa5b0f);
+}
+
+.nn-viz-select:focus-visible,
+.nn-viz-btn:focus-visible,
+.nn-viz-canvas:focus-visible {
+   outline: 3px solid var(--primary-color, #fa5b0f);
+   outline-offset: 2px;
+}
+
+.nn-viz-stage-wrap {
+   width: 100%;
+   overflow-x: auto;
+   border-radius: 10px;
+}
+
+.nn-viz-canvas {
+   display: block;
+   cursor: pointer;
+   touch-action: manipulation;
+   border-radius: 10px;
+}
+
+.nn-viz-hint {
+   margin: 8px 0 12px;
+   font-size: 0.76rem;
+   color: var(--text-muted, #596780);
+   display: flex;
+   flex-wrap: wrap;
+   align-items: center;
+   justify-content: space-between;
+   gap: 8px;
+}
+
+.nn-viz-inspector {
+   display: grid;
+   grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+   gap: 12px;
+   padding-top: 12px;
+   border-top: 1px solid var(--border-light, rgba(128, 128, 128, 0.2));
+}
+
+.nn-viz-panel {
+   border-radius: 10px;
+   padding: 12px 14px;
+   border: 1px solid var(--border-light, rgba(128, 128, 128, 0.2));
+   background: var(--background-dark, #f8fafc);
+   font-size: 0.8rem;
+}
+
+[data-theme="dark"] .nn-viz-panel {
+   background: rgba(15, 23, 42, 0.55);
+}
+
+.nn-viz-panel-head {
+   display: flex;
+   align-items: center;
+   justify-content: space-between;
+   gap: 8px;
+   font-size: 0.73rem;
+   font-weight: 700;
+   text-transform: uppercase;
+   letter-spacing: 0.03em;
+   color: var(--text-muted, #596780);
+   margin-bottom: 6px;
+}
+
+.nn-viz-panel-share {
+   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+   font-variant-numeric: tabular-nums;
+   color: var(--primary-color, #fa5b0f);
+}
+
+.nn-viz-panel-title {
+   font-size: 0.88rem;
+   font-weight: 700;
+   color: var(--text-dark, #111827);
+   margin-bottom: 4px;
+   line-height: 1.3;
+}
+
+.nn-viz-panel-detail {
+   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+   font-variant-numeric: tabular-nums;
+   font-size: 0.74rem;
+   color: var(--text-muted, #596780);
+   line-height: 1.45;
+}
+
+.nn-viz-bars {
+   display: flex;
+   flex-direction: column;
+   gap: 6px;
+   margin-top: 6px;
+}
+
+.nn-viz-bar-row {
+   display: flex;
+   align-items: center;
+   gap: 8px;
+   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+   font-size: 0.74rem;
+}
+
+.nn-viz-bar-name {
+   width: 118px;
+   flex-shrink: 0;
+   overflow: hidden;
+   text-overflow: ellipsis;
+   white-space: nowrap;
+   color: var(--text-muted, #596780);
+}
+
+.nn-viz-bar-track {
+   flex: 1;
+   height: 6px;
+   border-radius: 999px;
+   background: var(--border-light, rgba(128, 128, 128, 0.22));
+   overflow: hidden;
+}
+
+.nn-viz-bar-fill {
+   height: 100%;
+   border-radius: 999px;
+   background: #f59e0b;
+}
+
+.nn-viz-bar-val {
+   width: 44px;
+   text-align: right;
+   font-variant-numeric: tabular-nums;
+   font-weight: 700;
+   color: var(--text-dark, #111827);
+}
+
+.nn-viz-action-grid {
+   display: grid;
+   grid-template-columns: repeat(4, 1fr);
+   gap: 5px;
+   margin-top: 6px;
+   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+   font-variant-numeric: tabular-nums;
+   font-size: 0.72rem;
+}
+
+.nn-viz-action-cell {
+   border-radius: 6px;
+   padding: 4px 3px;
+   text-align: center;
+   border: 1px solid var(--border-light, rgba(128, 128, 128, 0.22));
+   color: var(--text-muted, #596780);
+   font-weight: 600;
+}
+
+.nn-viz-action-cell.is-hot {
+   border-color: var(--primary-color, #fa5b0f);
+   background: rgba(250, 91, 15, 0.14);
+   color: var(--text-dark, #111827);
+   font-weight: 800;
+}
