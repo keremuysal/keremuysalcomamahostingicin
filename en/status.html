@@ -9,8 +9,8 @@
 <head>
    <meta charset="UTF-8" />
    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-   <meta name="keywords" content="Kerem Uysal, Oracle Server Status, Liq AI Bot V3.2, 3-Seed Ensemble, Binance Futures, Reinforcement Learning, LightGBM, TCN">
-   <meta name="description" content="Live Oracle Cloud server telemetry and 24/7 Liq AI Bot V3.2 (3-Seed LightGBM + TCN-GRU-Attn + PPO Ensemble) Binance Futures Testnet dashboard.">
+   <meta name="keywords" content="Kerem Uysal, Oracle Server Status, Liq AI Bot V3.2, 2-Seed Ensemble, Binance Futures, Reinforcement Learning, LightGBM, TCN">
+   <meta name="description" content="Live Oracle Cloud server telemetry and 24/7 Liq AI Bot V3.2 (2-Seed LightGBM + TCN-GRU-Attn + PPO Ensemble) Binance Futures Testnet dashboard.">
    <meta name="author" content="Kerem Uysal">
    <meta name="robots" content="noindex, nofollow" />
    <title>Kerem Uysal | System &amp; Liq AI Bot V3.2 Status</title>
@@ -487,7 +487,7 @@
             <div class="row">
                <div class="title text-center">
                   <h1>SYSTEM &amp; LIQ AI BOT V3.2 STATUS</h1>
-                  <p>Oracle Cloud Server Health &amp; 3-Seed AI Ensemble (5M Binance Futures Testnet) Monitor</p>
+                  <p id="status-subtitle">Oracle Cloud Server Health &amp; 2-Seed AI Ensemble (5M Binance Futures Testnet) Monitor</p>
                </div>
             </div>
 
@@ -532,10 +532,10 @@
                <div class="empty-state">Loading position telemetry...</div>
             </div>
 
-            <h2 class="section-heading"><i class="fas fa-robot" aria-hidden="true"></i> Liq AI Bot V3.2 · 3-Seed Voting &amp; Live Signals (5M Closed Candle)</h2>
+            <h2 id="bots-heading" class="section-heading"><i class="fas fa-robot" aria-hidden="true"></i> Liq AI Bot V3.2 · 2-Seed Voting &amp; Live Signals (5M Closed Candle)</h2>
             <div id="bots-container" class="two-col-grid"></div>
 
-            <h2 class="section-heading"><i class="fas fa-diagram-project" aria-hidden="true"></i> Neural Network &amp; Decision Forest Architecture (2.83M Params · 10,800 Trees)</h2>
+            <h2 id="arch-heading" class="section-heading"><i class="fas fa-diagram-project" aria-hidden="true"></i> Neural Network &amp; Decision Forest Architecture (1.89M Params · 7,200 Trees)</h2>
             <div id="neural-viz-root"></div>
 
             <h2 class="section-heading"><i class="fas fa-receipt" aria-hidden="true"></i> Recent Trades</h2>
@@ -725,11 +725,13 @@
             });
          }
 
-         function renderPositions(positions) {
+         function renderPositions(positions, ens, cfg) {
             const wrap = document.getElementById("positions-container");
             wrap.replaceChildren();
             if (!positions || positions.length === 0) {
-               wrap.appendChild(el("div", "empty-state", "No open positions — 3-Seed V3.2 Ensemble (ETH & XRP) is waiting for the next closed 5M candle 2/3 majority consensus."));
+               const nSeeds = (ens && ens.n_seeds) || (ens && Array.isArray(ens.seeds) && ens.seeds.length) || 2;
+               const voteLabel = (cfg && cfg.vote_threshold) || (nSeeds + "/" + nSeeds);
+               wrap.appendChild(el("div", "empty-state", "No open positions — " + nSeeds + "-Seed V3.2 Ensemble (ETH & XRP) is waiting for the next closed 5M candle " + voteLabel + " majority consensus."));
                return;
             }
             const grid = el("div", "two-col-grid");
@@ -771,10 +773,12 @@
             return el("span", "badge badge-neutral", "Neutral");
          }
 
-         function renderBots(bots) {
+         function renderBots(bots, ens, cfg) {
             const wrap = document.getElementById("bots-container");
             wrap.replaceChildren();
             if (!bots) return;
+            const nSeeds = (ens && ens.n_seeds) || (ens && Array.isArray(ens.seeds) && ens.seeds.length) || 2;
+            const voteLabel = (cfg && cfg.vote_threshold) || (nSeeds + "/" + nSeeds);
             const preferred = ["5m_eth", "5m_xrp", "1h", "4h", "1m_sol", "1m_xrp", "5m_doge"];
             const keys = preferred.filter(k => bots[k]).concat(
                Object.keys(bots).filter(k => !preferred.includes(k))
@@ -797,7 +801,7 @@
                const ap = b.local_active_position;
                const posLabel = ap
                   ? ap.side + (ap.leverage ? " " + ap.leverage + "x" : "") + " @ " + fmtPrice(ap.entry_price) + " (SL: " + fmtPrice(ap.sl_price) + ")"
-                  : "Flat (Waiting 2/3 consensus)";
+                  : "Flat (Waiting " + voteLabel + " consensus)";
 
                const kv = el("div", "kv-list");
                const pairs = isAi ? [
@@ -830,7 +834,7 @@
 
                if (Array.isArray(b.agent_votes) && b.agent_votes.length > 0) {
                   const vbox = el("div", "seed-votes-box");
-                  vbox.appendChild(el("div", "seed-votes-title", "3-Seed Agent Voting (LGBM + TCN-Attn + PPO)"));
+                  vbox.appendChild(el("div", "seed-votes-title", b.agent_votes.length + "-Seed Agent Voting (LGBM + TCN-Attn + PPO)"));
                   const vgrid = el("div", "seed-votes-grid");
                   b.agent_votes.forEach(v => {
                      const chip = el("div", "seed-vote-chip");
@@ -954,10 +958,21 @@
                setPnlClass(netEl, acc.net_pnl);
                document.getElementById("kpi-capital").textContent = "Return: " + fmtNum(acc.net_return_pct, 3) + "% (Initial: " + fmtNum(acc.initial_capital, 0) + " USDT)";
 
+               const ens = tr.liq_ai_ensemble || {};
+               const nSeeds = Number(ens.n_seeds) || (Array.isArray(ens.seeds) && ens.seeds.length) || 2;
+               const paramsM = (nSeeds * 0.943793).toFixed(2);
+               const treesStr = (nSeeds * 3600).toLocaleString(LOCALE);
+               const subEl = document.getElementById("status-subtitle");
+               if (subEl) subEl.textContent = "Oracle Cloud Server Health & " + nSeeds + "-Seed AI Ensemble (5M Binance Futures Testnet) Monitor";
+               const botsHeading = document.getElementById("bots-heading");
+               if (botsHeading) botsHeading.replaceChildren(el("i", "fas fa-robot"), document.createTextNode(" Liq AI Bot V3.2 · " + nSeeds + "-Seed Voting & Live Signals (5M Closed Candle)"));
+               const archHeading = document.getElementById("arch-heading");
+               if (archHeading) archHeading.replaceChildren(el("i", "fas fa-diagram-project"), document.createTextNode(" Neural Network & Decision Forest Architecture (" + paramsM + "M Params · " + treesStr + " Trees)"));
+
                renderRiskBadges(tr.risk_config);
-               renderPositions(tr.positions);
-               renderBots(tr.bots);
-               if (window.LiqNeuralViz) window.LiqNeuralViz.updateLive(tr.bots);
+               renderPositions(tr.positions, ens, tr.risk_config);
+               renderBots(tr.bots, ens, tr.risk_config);
+               if (window.LiqNeuralViz) window.LiqNeuralViz.updateLive(tr.bots, ens);
                renderTrades(tr.recent_trades);
                renderServer(data.server);
             } catch (err) {

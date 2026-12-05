@@ -9,8 +9,8 @@
 <head>
    <meta charset="UTF-8" />
    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-   <meta name="keywords" content="Kerem Uysal, Oracle Server Status, Liq AI Bot V3.2, 3-Seed Ensemble, Binance Futures, Reinforcement Learning, LightGBM, TCN">
-   <meta name="description" content="Oracle Cloud sunucu sağlığı ve 7/24 çalışan Liq AI Bot V3.2 (3-Seed LightGBM + TCN-GRU-Attn + PPO Ensemble) Binance Futures Testnet canlı takip paneli.">
+   <meta name="keywords" content="Kerem Uysal, Oracle Server Status, Liq AI Bot V3.2, 2-Seed Ensemble, Binance Futures, Reinforcement Learning, LightGBM, TCN">
+   <meta name="description" content="Oracle Cloud sunucu sağlığı ve 7/24 çalışan Liq AI Bot V3.2 (2-Seed LightGBM + TCN-GRU-Attn + PPO Ensemble) Binance Futures Testnet canlı takip paneli.">
    <meta name="author" content="Kerem Uysal">
    <meta name="robots" content="noindex, nofollow" />
    <title>Kerem Uysal | Sistem &amp; Liq AI Bot V3.2 Durumu</title>
@@ -488,7 +488,7 @@
             <div class="row">
                <div class="title text-center">
                   <h1>SİSTEM &amp; LIQ AI BOT V3.2 DURUMU</h1>
-                  <p>Oracle Cloud Sunucu Sağlığı &amp; 3-Seed AI Ensemble (5M Binance Futures Testnet) Canlı Takip</p>
+                  <p id="status-subtitle">Oracle Cloud Sunucu Sağlığı &amp; 2-Seed AI Ensemble (5M Binance Futures Testnet) Canlı Takip</p>
                </div>
             </div>
 
@@ -535,12 +535,12 @@
                <div class="empty-state">Veriler yükleniyor...</div>
             </div>
 
-            <!-- 3-Seed AI Bot Durumları -->
-            <h2 class="section-heading"><i class="fas fa-robot" aria-hidden="true"></i> Liq AI Bot V3.2 · 3-Seed Oylama &amp; Canlı Sinyaller (5M Kapalı Mum)</h2>
+            <!-- Multi-Seed AI Bot Durumları -->
+            <h2 id="bots-heading" class="section-heading"><i class="fas fa-robot" aria-hidden="true"></i> Liq AI Bot V3.2 · 2-Seed Oylama &amp; Canlı Sinyaller (5M Kapalı Mum)</h2>
             <div id="bots-container" class="two-col-grid"></div>
 
             <!-- İnteraktif Nöral Ağ & Karar Ormanı Görselleştirmesi -->
-            <h2 class="section-heading"><i class="fas fa-diagram-project" aria-hidden="true"></i> Nöral Ağ &amp; Karar Ormanı Mimarisi (2.83M Parametre · 10.800 Ağaç)</h2>
+            <h2 id="arch-heading" class="section-heading"><i class="fas fa-diagram-project" aria-hidden="true"></i> Nöral Ağ &amp; Karar Ormanı Mimarisi (1.89M Parametre · 7.200 Ağaç)</h2>
             <div id="neural-viz-root"></div>
 
             <!-- Son İşlemler Tablosu -->
@@ -733,11 +733,13 @@
             });
          }
 
-         function renderPositions(positions) {
+         function renderPositions(positions, ens, cfg) {
             const wrap = document.getElementById("positions-container");
             wrap.replaceChildren();
             if (!positions || positions.length === 0) {
-               wrap.appendChild(el("div", "empty-state", "Şu an açık pozisyon yok — 3-Seed V3.2 Ensemble (ETH & XRP) bir sonraki 5 dakikalık kapalı mumda 2/3 çoğunluk sinyalini bekliyor."));
+               const nSeeds = (ens && ens.n_seeds) || (ens && Array.isArray(ens.seeds) && ens.seeds.length) || 2;
+               const voteLabel = (cfg && cfg.vote_threshold) || (nSeeds + "/" + nSeeds);
+               wrap.appendChild(el("div", "empty-state", "Şu an açık pozisyon yok — " + nSeeds + "-Seed V3.2 Ensemble (ETH & XRP) bir sonraki 5 dakikalık kapalı mumda " + voteLabel + " çoğunluk sinyalini bekliyor."));
                return;
             }
             const grid = el("div", "two-col-grid");
@@ -780,10 +782,12 @@
             return el("span", "badge badge-neutral", "Nötr");
          }
 
-         function renderBots(bots) {
+         function renderBots(bots, ens, cfg) {
             const wrap = document.getElementById("bots-container");
             wrap.replaceChildren();
             if (!bots) return;
+            const nSeeds = (ens && ens.n_seeds) || (ens && Array.isArray(ens.seeds) && ens.seeds.length) || 2;
+            const voteLabel = (cfg && cfg.vote_threshold) || (nSeeds + "/" + nSeeds);
             const preferred = ["5m_eth", "5m_xrp", "1h", "4h", "1m_sol", "1m_xrp", "5m_doge"];
             const keys = preferred.filter(k => bots[k]).concat(
                Object.keys(bots).filter(k => !preferred.includes(k))
@@ -806,7 +810,7 @@
                const ap = b.local_active_position;
                const posLabel = ap
                   ? ap.side + (ap.leverage ? " " + ap.leverage + "x" : "") + " @ " + fmtPrice(ap.entry_price) + " (SL: " + fmtPrice(ap.sl_price) + ")"
-                  : "Flat (2/3 Çoğunluk Bekleniyor)";
+                  : "Flat (" + voteLabel + " Çoğunluk Bekleniyor)";
 
                const kv = el("div", "kv-list");
                const pairs = isAi ? [
@@ -839,7 +843,7 @@
 
                if (Array.isArray(b.agent_votes) && b.agent_votes.length > 0) {
                   const vbox = el("div", "seed-votes-box");
-                  vbox.appendChild(el("div", "seed-votes-title", "3-Seed Ajan Oylaması (LGBM + TCN-Attn + PPO)"));
+                  vbox.appendChild(el("div", "seed-votes-title", b.agent_votes.length + "-Seed Ajan Oylaması (LGBM + TCN-Attn + PPO)"));
                   const vgrid = el("div", "seed-votes-grid");
                   b.agent_votes.forEach(v => {
                      const chip = el("div", "seed-vote-chip");
@@ -963,10 +967,21 @@
                setPnlClass(netEl, acc.net_pnl);
                document.getElementById("kpi-capital").textContent = "Getiri: %" + fmtNum(acc.net_return_pct, 3) + " (Başlangıç: " + fmtNum(acc.initial_capital, 0) + " USDT)";
 
+               const ens = tr.liq_ai_ensemble || {};
+               const nSeeds = Number(ens.n_seeds) || (Array.isArray(ens.seeds) && ens.seeds.length) || 2;
+               const paramsM = (nSeeds * 0.943793).toFixed(2);
+               const treesStr = (nSeeds * 3600).toLocaleString(LOCALE);
+               const subEl = document.getElementById("status-subtitle");
+               if (subEl) subEl.textContent = "Oracle Cloud Sunucu Sağlığı & " + nSeeds + "-Seed AI Ensemble (5M Binance Futures Testnet) Canlı Takip";
+               const botsHeading = document.getElementById("bots-heading");
+               if (botsHeading) botsHeading.replaceChildren(el("i", "fas fa-robot"), document.createTextNode(" Liq AI Bot V3.2 · " + nSeeds + "-Seed Oylama & Canlı Sinyaller (5M Kapalı Mum)"));
+               const archHeading = document.getElementById("arch-heading");
+               if (archHeading) archHeading.replaceChildren(el("i", "fas fa-diagram-project"), document.createTextNode(" Nöral Ağ & Karar Ormanı Mimarisi (" + paramsM + "M Parametre · " + treesStr + " Ağaç)"));
+
                renderRiskBadges(tr.risk_config);
-               renderPositions(tr.positions);
-               renderBots(tr.bots);
-               if (window.LiqNeuralViz) window.LiqNeuralViz.updateLive(tr.bots);
+               renderPositions(tr.positions, ens, tr.risk_config);
+               renderBots(tr.bots, ens, tr.risk_config);
+               if (window.LiqNeuralViz) window.LiqNeuralViz.updateLive(tr.bots, ens);
                renderTrades(tr.recent_trades);
                renderServer(data.server);
             } catch (err) {

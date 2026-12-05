@@ -1,7 +1,7 @@
 /**
  * Liq AI Bot V3.2 — Interactive Neural Network & Decision Forest Visualizer
- * Built from verified on-disk V3.2 model weights (Seed 42, Seed 1337, Seed 2026)
- * Total: 2,831,379 neural parameters + 10,800 LightGBM decision trees (680,400 leaves)
+ * Built from verified on-disk V3.2 model weights (Active S4: Seed 1337 + Seed 2026; Archive: Seed 42)
+ * Active 2-Seed Ensemble: 1,887,586 neural parameters + 7,200 LightGBM decision trees (453,600 leaves)
  * Supports live Oracle telemetry (5m_eth / 5m_xrp) + interactive scenario simulation.
  */
 (function () {
@@ -9,19 +9,19 @@
 
    const REAL_SEEDS = {
       ensemble: {
-         mult: 3,
-         neuralTotal: 2831379,
-         tcnTotal: 2124312,
-         ppoTotal: 707067,
-         trees: 10800,
-         leaves: 680400,
-         tcnL2: [8.8, 15.1, 14.8, 18.7, 6.8],
-         ppoL2: [14.1, 17.5, 25.5, 20.2, 15.9],
-         actionW: [0.063, 0.053, 0.057, 0.053, 0.047, 0.057, 0.063, 0.056],
+         mult: 2,
+         neuralTotal: 1887586,
+         tcnTotal: 1416208,
+         ppoTotal: 471378,
+         trees: 7200,
+         leaves: 453600,
+         tcnL2: [8.8, 15.05, 14.8, 18.75, 6.8],
+         ppoL2: [14.1, 17.65, 25.4, 20.15, 15.85],
+         actionW: [0.0565, 0.0515, 0.0615, 0.0485, 0.045, 0.0615, 0.0685, 0.0555],
          topFeats: [
-            { name: "atr_pct", gain: 702.5 },
-            { name: "htf_ema200_slope", gain: 390.8 },
-            { name: "funding_bps", gain: 384.4 }
+            { name: "atr_pct", gain: 717.8 },
+            { name: "htf_ema200_slope", gain: 390.0 },
+            { name: "funding_bps", gain: 385.0 }
          ]
       },
       seed42: {
@@ -93,7 +93,7 @@
          scenarioLabel: "Akış / Senaryo",
          pause: "Durdur",
          play: "Oynat",
-         canvasAria: "Liq AI Bot V3.2 3-Seed Ensemble 2.83 milyon nöral parametre ve 10.800 LightGBM karar ağacı etkileşimli görselleştirmesi",
+         canvasAria: "Liq AI Bot V3.2 2-Seed Ensemble 1.89 milyon nöral parametre ve 7.200 LightGBM karar ağacı etkileşimli görselleştirmesi",
          hintLeft: "Katmanlara tıkla, üzerine gel veya klavyede Sol/Sağ ok tuşlarıyla gez.",
          hintRightDefault: "Gerçek eğitilmiş PyTorch + LightGBM ağırlıkları",
          paramUnit: "param",
@@ -104,25 +104,25 @@
          lgbmPanelTitle: "LightGBM En Yüksek Kazançlı Dallar",
          actionPanelTitle: "Gerçek PPO Aksiyon Ağırlıkları",
          models: {
-            ensemble: "3-Seed Ensemble (2.83M + 10.8K Ağaç)",
-            seed42: "Seed 42 (943.8K + 3.6K · Keskin Nişancı)",
+            ensemble: "2-Seed Ensemble (1.89M + 7.2K Ağaç)",
             seed1337: "Seed 1337 (943.8K + 3.6K · 4/4 Genelci)",
-            seed2026: "Seed 2026 (943.8K + 3.6K · Short/Kâr Al)"
+            seed2026: "Seed 2026 (943.8K + 3.6K · Short/Kâr Al)",
+            seed42: "Seed 42 (943.8K + 3.6K · S4 Arşiv/Kapalı)"
          },
          scenarios: {
             live_eth: "Canlı Oracle Akışı · ETH/USDT (5M)",
             live_xrp: "Canlı Oracle Akışı · XRP/USDT (5M)",
             neutral: "Simülasyon · Dengeli Bekleyiş (WAIT_HOLD)",
-            long25: "Simülasyon · Güçlü LONG 25x (3/3 Oybirliği)",
-            short10: "Simülasyon · Likidasyon SHORT 10x (2/3)",
+            long25: "Simülasyon · Güçlü LONG 25x (2/2 Oybirliği)",
+            short10: "Simülasyon · Likidasyon SHORT 10x (2/2)",
             takehalf: "Simülasyon · Kâr Kilidi CLOSE_OR_HALF (%50)"
          },
          zones: ["GİRDİ", "AŞAMA-1 · LGBM + TCN-GRU-ATTN", "FÜZYON", "AŞAMA-2 · PPO ACTOR-CRITIC", "OY"],
          votesSim: {
-            neutral: "0/3 Giriş · Bekle",
-            long25: "3/3 Oybirliği (×1.15)",
-            short10: "2/3 Çoğunluk · 10x",
-            takehalf: "2/3 %50 Kâr Kilidi"
+            neutral: "0/2 Giriş · Bekle",
+            long25: "2/2 Oybirliği · 25x",
+            short10: "2/2 Çoğunluk · 10x",
+            takehalf: "2/2 %50 Kâr Kilidi"
          },
          liveWaiting: "Canlı veri bekleniyor...",
          liveEdgePrefix: "Canlı Edge",
@@ -138,7 +138,7 @@
             lgbm: {
                stage: "Aşama-1 · Karar Ormanı",
                short: "LightGBM",
-               sub: "3.6K×3 Ağaç",
+               sub: "3.6K×2 Ağaç",
                shape: "1,200×3 sınıf · 63 yaprak/ağaç",
                desc: "Tablo uzmanı: volatilite (atr_pct), 4h EMA eğimi, fonlama ve pozisyon L/S kırılımlarıyla 3-sınıf olasılık üretir."
             },
@@ -192,11 +192,11 @@
                desc: "WAIT_HOLD, CLOSE_OR_HALF, LONG 10/25/50x, SHORT 10/25/50x (gerçek eğitim ağırlıklarıyla)."
             },
             consensus: {
-               stage: "3-Seed Konsensüs Kapısı",
-               short: "2/3 Oy",
+               stage: "2-Seed Konsensüs Kapısı",
+               short: "2/2 Oy",
                sub: "SL+ISOLATED",
-               shape: "Seed42 ⊕ Seed1337 ⊕ Seed2026 → Emir",
-               desc: "En az 2/3 seed aynı yönde uzlaşırsa en muhafazakar kaldıracı seçer, ISOLATED + STOP_MARKET ile icra eder."
+               shape: "Seed1337 ⊕ Seed2026 → Emir",
+               desc: "Aktif 2/2 seed aynı yönde uzlaşırsa en muhafazakar kaldıracı seçer, ISOLATED + STOP_MARKET ile icra eder."
             }
          }
       },
@@ -206,7 +206,7 @@
          scenarioLabel: "Feed / Scenario",
          pause: "Pause",
          play: "Play",
-         canvasAria: "Interactive visualization of Liq AI Bot V3.2 3-Seed Ensemble with 2.83 million neural parameters and 10,800 LightGBM decision trees",
+         canvasAria: "Interactive visualization of Liq AI Bot V3.2 2-Seed Ensemble with 1.89 million neural parameters and 7,200 LightGBM decision trees",
          hintLeft: "Click, hover, or use Left/Right arrow keys on the diagram to inspect layers.",
          hintRightDefault: "Real trained PyTorch + LightGBM weights",
          paramUnit: "params",
@@ -217,25 +217,25 @@
          lgbmPanelTitle: "Top LightGBM Split Features",
          actionPanelTitle: "Real PPO Action Weights",
          models: {
-            ensemble: "3-Seed Ensemble (2.83M + 10.8K Trees)",
-            seed42: "Seed 42 (943.8K + 3.6K · Disciplined Sniper)",
+            ensemble: "2-Seed Ensemble (1.89M + 7.2K Trees)",
             seed1337: "Seed 1337 (943.8K + 3.6K · 4/4 Generalist)",
-            seed2026: "Seed 2026 (943.8K + 3.6K · Short / Take-Profit)"
+            seed2026: "Seed 2026 (943.8K + 3.6K · Short / Take-Profit)",
+            seed42: "Seed 42 (943.8K + 3.6K · S4 Archive/Disabled)"
          },
          scenarios: {
             live_eth: "Live Oracle Feed · ETH/USDT (5M)",
             live_xrp: "Live Oracle Feed · XRP/USDT (5M)",
             neutral: "Simulation · Balanced Wait (WAIT_HOLD)",
-            long25: "Simulation · Strong LONG 25x (3/3 Unanimous)",
-            short10: "Simulation · Cascade SHORT 10x (2/3)",
+            long25: "Simulation · Strong LONG 25x (2/2 Unanimous)",
+            short10: "Simulation · Cascade SHORT 10x (2/2)",
             takehalf: "Simulation · Profit Lock CLOSE_OR_HALF (50%)"
          },
          zones: ["INPUT", "STAGE-1 · LGBM + TCN-GRU-ATTN", "FUSION", "STAGE-2 · PPO ACTOR-CRITIC", "VOTE"],
          votesSim: {
-            neutral: "0/3 Entry · Wait",
-            long25: "3/3 Unanimous (×1.15)",
-            short10: "2/3 Majority · 10x",
-            takehalf: "2/3 50% Profit Lock"
+            neutral: "0/2 Entry · Wait",
+            long25: "2/2 Unanimous · 25x",
+            short10: "2/2 Majority · 10x",
+            takehalf: "2/2 50% Profit Lock"
          },
          liveWaiting: "Awaiting live telemetry...",
          liveEdgePrefix: "Live Edge",
@@ -251,7 +251,7 @@
             lgbm: {
                stage: "Stage-1 · Decision Forest",
                short: "LightGBM",
-               sub: "3.6K×3 Trees",
+               sub: "3.6K×2 Trees",
                shape: "1,200×3 classes · 63 leaves/tree",
                desc: "Tabular specialist: splits on volatility (atr_pct), 4h EMA slope, funding, and L/S positioning to score 3 classes."
             },
@@ -305,11 +305,11 @@
                desc: "WAIT_HOLD, CLOSE_OR_HALF, LONG 10/25/50x, SHORT 10/25/50x scaled by real trained weight magnitudes."
             },
             consensus: {
-               stage: "3-Seed Consensus Gate",
-               short: "2/3 Vote",
+               stage: "2-Seed Consensus Gate",
+               short: "2/2 Vote",
                sub: "SL+ISOLATED",
-               shape: "Seed42 ⊕ Seed1337 ⊕ Seed2026 → Order",
-               desc: "Requires ≥2/3 directional agreement, picks conservative leverage, and executes ISOLATED + STOP_MARKET."
+               shape: "Seed1337 ⊕ Seed2026 → Order",
+               desc: "Requires 2/2 directional agreement, picks conservative leverage, and executes ISOLATED + STOP_MARKET."
             }
          }
       }
@@ -325,7 +325,7 @@
       { id: "ppo_ext", x: 0.66, y0: 0.18, y1: 0.85, nodes: 8, paramsPerSeed: 152800, l2Src: "ppo", l2Idx: 2, colorKey: "c5" },
       { id: "ppo_mlp", x: 0.77, y0: 0.16, y1: 0.85, nodes: 8, paramsPerSeed: 82304, l2Src: "ppo", l2Idx: 3, colorKey: "c6" },
       { id: "actions", x: 0.875, y0: 0.15, y1: 0.86, nodes: 8, paramsPerSeed: 585, l2Src: "ppo", l2Idx: 4, colorKey: "primary" },
-      { id: "consensus", x: 0.958, y0: 0.29, y1: 0.73, nodes: 3, paramsPerSeed: 0, colorKey: "success" }
+      { id: "consensus", x: 0.958, y0: 0.29, y1: 0.73, nodes: 2, colorKey: "success" }
    ];
 
    const EDGES = [
@@ -342,10 +342,10 @@
    ];
 
    const SIM_SCENARIOS = {
-      neutral: { activeAction: 0, colorKey: "muted", inputHot: [1, 4], treeHot: [1], seedColors: ["muted", "muted", "muted"], seedLabels: ["WAIT", "WAIT", "WAIT"] },
-      long25: { activeAction: 3, colorKey: "success", inputHot: [0, 1, 2, 5], treeHot: [2], seedColors: ["success", "success", "success"], seedLabels: ["L25x", "L25x", "L25x"] },
-      short10: { activeAction: 5, colorKey: "error", inputHot: [2, 3, 4, 5], treeHot: [0], seedColors: ["muted", "error", "error"], seedLabels: ["WAIT", "S10x", "S25x"] },
-      takehalf: { activeAction: 1, colorKey: "warning", inputHot: [0, 3], treeHot: [1], seedColors: ["warning", "muted", "warning"], seedLabels: ["HALF", "WAIT", "HALF"] }
+      neutral: { activeAction: 0, colorKey: "muted", inputHot: [1, 4], treeHot: [1], seedNames: ["S1337", "S2026"], seedColors: ["muted", "muted"], seedLabels: ["WAIT", "WAIT"] },
+      long25: { activeAction: 3, colorKey: "success", inputHot: [0, 1, 2, 5], treeHot: [2], seedNames: ["S1337", "S2026"], seedColors: ["success", "success"], seedLabels: ["L25x", "L25x"] },
+      short10: { activeAction: 5, colorKey: "error", inputHot: [2, 3, 4, 5], treeHot: [0], seedNames: ["S1337", "S2026"], seedColors: ["error", "error"], seedLabels: ["S10x", "S25x"] },
+      takehalf: { activeAction: 1, colorKey: "warning", inputHot: [0, 3], treeHot: [1], seedNames: ["S1337", "S2026"], seedColors: ["warning", "warning"], seedLabels: ["HALF", "HALF"] }
    };
 
    function actionToShort(actStr) {
@@ -384,7 +384,7 @@
       modelField.appendChild(document.createTextNode(t.modelLabel));
       const seedSel = document.createElement("select");
       seedSel.className = "nn-viz-select";
-      ["ensemble", "seed42", "seed1337", "seed2026"].forEach((k) => {
+      ["ensemble", "seed1337", "seed2026", "seed42"].forEach((k) => {
          const opt = document.createElement("option");
          opt.value = k;
          opt.textContent = t.models[k];
@@ -572,8 +572,9 @@
                   votesText: t.liveWaiting,
                   inputHot: [1, 4],
                   treeHot: [1],
-                  seedColors: ["muted", "muted", "muted"],
-                  seedLabels: ["WAIT", "WAIT", "WAIT"],
+                  seedNames: ["S1337", "S2026"],
+                  seedColors: ["muted", "muted"],
+                  seedLabels: ["WAIT", "WAIT"],
                   liveSummary: t.hintRightDefault
                };
             }
@@ -582,9 +583,18 @@
             votes.forEach((v) => {
                byAgent[String(v.agent || "").toLowerCase()] = v;
             });
-            const ordered = [byAgent.seed42, byAgent.seed1337, byAgent.seed2026];
-            const seedColors = ordered.map((v) => actionToColorKey(v && v.gated_action));
-            const seedLabels = ordered.map((v) => actionToShort(v && v.gated_action));
+            const ordered = votes.length > 0
+               ? votes
+               : [byAgent.seed1337, byAgent.seed2026].filter(Boolean);
+            const seedNames = ordered.length > 0
+               ? ordered.map((v) => String(v.agent || "").toUpperCase().replace("SEED", "S"))
+               : ["S1337", "S2026"];
+            const seedColors = ordered.length > 0
+               ? ordered.map((v) => actionToColorKey(v && v.gated_action))
+               : ["muted", "muted"];
+            const seedLabels = ordered.length > 0
+               ? ordered.map((v) => actionToShort(v && v.gated_action))
+               : ["WAIT", "WAIT"];
 
             const selectedSeed = seedSel.value;
             let activeActStr = "WAIT_HOLD";
@@ -622,6 +632,7 @@
                votesText,
                inputHot,
                treeHot,
+               seedNames,
                seedColors,
                seedLabels,
                liveSummary
@@ -635,18 +646,19 @@
             votesText: t.votesSim[mode] || t.votesSim.neutral,
             inputHot: sim.inputHot,
             treeHot: sim.treeHot,
+            seedNames: sim.seedNames,
             seedColors: sim.seedColors,
             seedLabels: sim.seedLabels,
             liveSummary: t.hintRightDefault
          };
       }
 
-      function nodePositions(layer) {
+      function nodePositions(layer, countOverride) {
          const pts = [];
          const x = layer.x * width;
          const yStart = layer.y0 * height;
          const yEnd = layer.y1 * height;
-         const n = layer.nodes;
+         const n = countOverride || layer.nodes;
          for (let i = 0; i < n; i++) {
             const frac = n === 1 ? 0.5 : i / (n - 1);
             pts.push({ x, y: yStart + frac * (yEnd - yStart) });
@@ -674,7 +686,7 @@
             const pct = ((pTot / seed.neuralTotal) * 100).toFixed(1);
             const l2 = geom.l2Src === "tcn" ? seed.tcnL2[geom.l2Idx] : (geom.l2Src === "ppo" ? seed.ppoL2[geom.l2Idx] : null);
             inspShare.textContent = (lang === "tr" ? "%" : "") + pct + (lang === "en" ? "%" : "");
-            inspTitle.textContent = meta.short + " · " + fmtInt(pTot) + " " + t.paramUnit + (seed.mult > 1 ? " (3×" + fmtInt(geom.paramsPerSeed) + ")" : "");
+            inspTitle.textContent = meta.short + " · " + fmtInt(pTot) + " " + t.paramUnit + (seed.mult > 1 ? " (" + seed.mult + "×" + fmtInt(geom.paramsPerSeed) + ")" : "");
             inspDetail.textContent = meta.shape + (l2 != null ? " · L2: " + l2.toFixed(1) : "") + " — " + meta.desc;
          } else {
             inspShare.textContent = meta.short;
@@ -812,7 +824,10 @@
          });
 
          const posMap = {};
-         LAYER_GEOM.forEach((l) => { posMap[l.id] = nodePositions(l); });
+         LAYER_GEOM.forEach((l) => {
+            const cnt = l.id === "consensus" && Array.isArray(scen.seedNames) ? scen.seedNames.length : null;
+            posMap[l.id] = nodePositions(l, cnt);
+         });
 
          // Synaptic connections
          EDGES.forEach(([aId, bId], eIdx) => {
@@ -959,11 +974,11 @@
                   ctx.textAlign = "right";
                   ctx.fillText(ACTION_NAMES[idx], p.x - r - 4, p.y + 3);
                } else if (l.id === "consensus") {
-                  const sNames = ["S42", "S1337", "S2026"];
+                  const sNames = scen.seedNames || ["S1337", "S2026"];
                   ctx.fillStyle = th.fg;
                   ctx.font = "700 8.5px ui-monospace, monospace";
                   ctx.textAlign = "center";
-                  ctx.fillText(sNames[idx], p.x, p.y - r - 4);
+                  ctx.fillText(sNames[idx] || "", p.x, p.y - r - 4);
                   ctx.fillStyle = fill;
                   ctx.font = "700 8px ui-monospace, monospace";
                   ctx.fillText(scen.seedLabels[idx] || "WAIT", p.x, p.y + r + 10);
