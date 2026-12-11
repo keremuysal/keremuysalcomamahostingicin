@@ -591,6 +591,26 @@
                   <div id="services-grid" class="service-list"></div>
                </div>
             </div>
+
+            <!-- EVREN Autonomous R&D & Kaggle Status -->
+            <h2 class="section-heading"><i class="fas fa-flask" aria-hidden="true"></i> Autonomous R&amp;D · EVREN AI + Kaggle (02:15 TRT)</h2>
+            <div class="two-col-grid">
+               <div class="dash-card">
+                  <div class="bot-card-header">
+                     <span class="bot-title">EVREN Nightly Loop &amp; Scheduler</span>
+                     <span id="rnd-badge" class="badge badge-neutral">--</span>
+                  </div>
+                  <div id="rnd-kv" class="kv-list"></div>
+                  <div id="rnd-links" style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px;"></div>
+               </div>
+               <div class="dash-card">
+                  <div class="bot-card-header">
+                     <span class="bot-title">Latest EVREN Report &amp; Log Summary</span>
+                     <span id="rnd-report-name" class="badge badge-neutral">--</span>
+                  </div>
+                  <pre id="rnd-excerpt" style="margin: 0; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.78rem; line-height: 1.45; white-space: pre-wrap; word-break: break-word; max-height: 220px; overflow-y: auto; color: var(--text-muted, #9ca3af);">Waiting for EVREN nightly R&D output...</pre>
+               </div>
+            </div>
          </div>
       </section>
    </main>
@@ -921,6 +941,69 @@
             });
          }
 
+         function renderResearch(rnd) {
+            const badge = document.getElementById("rnd-badge");
+            const kv = document.getElementById("rnd-kv");
+            const links = document.getElementById("rnd-links");
+            const repName = document.getElementById("rnd-report-name");
+            const excerpt = document.getElementById("rnd-excerpt");
+            if (!badge || !kv || !links || !repName || !excerpt) return;
+            if (!rnd) {
+               badge.textContent = "Pending";
+               badge.className = "badge badge-neutral";
+               return;
+            }
+            if (rnd.running_now) {
+               badge.textContent = "RUNNING NOW";
+               badge.className = "badge badge-up";
+            } else if (rnd.timer_active) {
+               badge.textContent = rnd.last_result === "success" ? "Active · Last: Success" : "Scheduled (02:15 TRT)";
+               badge.className = "badge " + (rnd.last_result === "failed" ? "badge-down" : "badge-up");
+            } else {
+               badge.textContent = "Inactive (" + (rnd.timer_state || "unknown") + ")";
+               badge.className = "badge badge-down";
+            }
+
+            kv.replaceChildren();
+            const rows = [
+               ["Model (EVREN)", rnd.model || "evren/glm-5.3"],
+               ["Schedule", "Nightly 02:15 TRT (23:15 UTC)"],
+               ["Next Trigger", rnd.next_trigger || "--"],
+               ["Last Exit", rnd.last_exit || (rnd.running_now ? "In progress..." : "--")],
+               ["Last Result", rnd.last_result || "--"],
+               ["Telemetry Audited", rnd.telemetry_bars != null ? (fmtNum(rnd.telemetry_bars, 0) + " bars (NaN: " + (rnd.bad_nan_bars ?? 0) + ")") : "--"]
+            ];
+            rows.forEach(([k, v]) => {
+               const item = el("div", "kv-item");
+               item.appendChild(el("span", "k", k));
+               item.appendChild(el("strong", "v", v));
+               kv.appendChild(item);
+            });
+
+            links.replaceChildren();
+            [
+               { href: rnd.github_pulls_url, icon: "fa-code-pull-request", label: "GitHub PRs" },
+               { href: rnd.kaggle_dataset_url, icon: "fa-database", label: "Kaggle Telemetry" },
+               { href: rnd.kaggle_kernel_url, icon: "fa-microchip", label: "Kaggle V5 GPU" }
+            ].forEach(item => {
+               if (!item.href) return;
+               const a = el("a", "risk-chip");
+               a.href = item.href;
+               a.target = "_blank";
+               a.rel = "noopener noreferrer";
+               a.style.textDecoration = "none";
+               const ico = el("i", "fas " + item.icon);
+               ico.setAttribute("aria-hidden", "true");
+               a.appendChild(ico);
+               a.appendChild(document.createTextNode(item.label));
+               links.appendChild(a);
+            });
+
+            repName.textContent = rnd.latest_report_name || rnd.latest_log_name || "Pending";
+            repName.className = "badge " + (rnd.latest_report_name || rnd.latest_log_name ? "badge-up" : "badge-neutral");
+            excerpt.textContent = rnd.latest_report_excerpt || rnd.latest_log_excerpt || "No EVREN nightly R&D run log yet (runs automatically at 02:15 TRT).";
+         }
+
          async function loadStatus() {
             const btn = document.getElementById("refresh-btn");
             const connPill = document.getElementById("conn-pill");
@@ -976,6 +1059,7 @@
                if (window.LiqNeuralViz) window.LiqNeuralViz.updateLive(tr.bots, ens);
                renderTrades(tr.recent_trades);
                renderServer(data.server);
+               renderResearch(data.research);
             } catch (err) {
                connPill.className = "status-pill err";
                connPill.replaceChildren(el("span", "live-dot"), document.createTextNode("Connection Error: " + err.message));
