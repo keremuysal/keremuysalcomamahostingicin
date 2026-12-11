@@ -9,11 +9,11 @@
 <head>
    <meta charset="UTF-8" />
    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-   <meta name="keywords" content="Kerem Uysal, Oracle Server Status, Liq AI Bot V3.2, 2-Seed Ensemble, Binance Futures, Reinforcement Learning, LightGBM, TCN">
-   <meta name="description" content="Oracle Cloud sunucu sağlığı ve 7/24 çalışan Liq AI Bot V3.2 (2-Seed LightGBM + TCN-GRU-Attn + PPO Ensemble) Binance Futures Testnet canlı takip paneli.">
+   <meta name="keywords" content="Kerem Uysal, Oracle Server Status, zekAI V3.2, 2-Seed Ensemble, Binance Futures, Reinforcement Learning, LightGBM, TCN">
+   <meta name="description" content="Oracle Cloud sunucu sağlığı ve 7/24 çalışan zekAI V3.2 (2-Seed LightGBM + TCN-GRU-Attn + PPO Ensemble) Binance Futures Testnet canlı takip paneli.">
    <meta name="author" content="Kerem Uysal">
    <meta name="robots" content="noindex, nofollow" />
-   <title>Kerem Uysal | Sistem &amp; Liq AI Bot V3.2 Durumu</title>
+   <title>Kerem Uysal | Sistem &amp; zekAI V3.2 Durumu</title>
 
    <link rel="canonical" href="https://keremuysal.com/status.html" />
    <link rel="alternate" hreflang="tr" href="https://keremuysal.com/status.html" />
@@ -22,8 +22,8 @@
 
    <meta property="og:type" content="website" />
    <meta property="og:url" content="https://keremuysal.com/status.html" />
-   <meta property="og:title" content="Kerem Uysal | Sistem &amp; Trading Bot Durumu" />
-   <meta property="og:description" content="Oracle Cloud sunucu sağlığı ve 7/24 çalışan MoneyBot Binance Futures canlı işlem ve kâr/zarar paneli." />
+   <meta property="og:title" content="Kerem Uysal | Sistem &amp; zekAI V3.2 Durumu" />
+   <meta property="og:description" content="Oracle Cloud sunucu sağlığı ve 7/24 çalışan zekAI V3.2 Binance Futures canlı işlem ve kâr/zarar paneli." />
    <meta property="og:image" content="https://keremuysal.com/img/portre.webp" />
 
    <link type="image/x-icon" rel="shortcut icon" href="/img/galaktik.webp" />
@@ -487,8 +487,8 @@
          <div class="container">
             <div class="row">
                <div class="title text-center">
-                  <h1>SİSTEM &amp; LIQ AI BOT V3.2 DURUMU</h1>
-                  <p id="status-subtitle">Oracle Cloud Sunucu Sağlığı &amp; 2-Seed AI Ensemble (5M Binance Futures Testnet) Canlı Takip</p>
+                  <h1>SİSTEM &amp; zekAI V3.2 DURUMU</h1>
+                  <p id="status-subtitle">Oracle Cloud Sunucu Sağlığı &amp; zekAI 2-Seed Ensemble (5M Binance Futures Testnet) Canlı Takip</p>
                </div>
             </div>
 
@@ -536,7 +536,7 @@
             </div>
 
             <!-- Multi-Seed AI Bot Durumları -->
-            <h2 id="bots-heading" class="section-heading"><i class="fas fa-robot" aria-hidden="true"></i> Liq AI Bot V3.2 · 2-Seed Oylama &amp; Canlı Sinyaller (5M Kapalı Mum)</h2>
+            <h2 id="bots-heading" class="section-heading"><i class="fas fa-robot" aria-hidden="true"></i> zekAI V3.2 · 2-Seed Oylama &amp; Canlı Sinyaller (5M Kapalı Mum)</h2>
             <div id="bots-container" class="two-col-grid"></div>
 
             <!-- İnteraktif Nöral Ağ & Karar Ormanı Görselleştirmesi -->
@@ -548,7 +548,7 @@
             <div class="dash-card" style="padding: 0; overflow: hidden;">
                <div tabindex="0" role="region" aria-labelledby="trades-caption" class="table-wrapper">
                   <table class="data-table">
-                     <caption id="trades-caption">Liq AI Bot V3.2 Binance Futures Testnet gerçekleşen işlemler tablosu</caption>
+                     <caption id="trades-caption">zekAI V3.2 Binance Futures Testnet gerçekleşen işlemler tablosu</caption>
                      <thead>
                         <tr>
                            <th scope="col">Tarih / Saat</th>
@@ -713,6 +713,7 @@
                { icon: "fa-users", label: "Ensemble Oylama: " + cfg.vote_threshold + " Çoğunluk" },
                { icon: "fa-bolt", label: "Risk Scale: " + fmtNum(cfg.risk_scale, 1) + "x (Maks " + (cfg.max_concurrent_positions || 2) + " Poz.)" },
                { icon: "fa-shield", label: "Hard Stop: " + fmtNum(cfg.hard_stop_roi_pct ?? -45, 0) + "% ROI · Trail: +" + fmtNum(cfg.trail_activate_roi_pct ?? 40, 0) + "% ROI" },
+               ...(Number(cfg.chop_er_min) > 0 ? [{ icon: "fa-filter", label: "Chop Filtresi: ER" + (cfg.chop_er_n || 144) + " ≥ " + fmtNum(cfg.chop_er_min, 2) }] : []),
                { icon: "fa-crosshairs", label: cfg.stop_order_type || "STOP_MARKET MARK_PRICE" },
                { icon: "fa-clock", label: "Mum Döngüsü: " + cfg.poll_interval_seconds + " sn (5M)" }
             ] : [
@@ -974,7 +975,7 @@
                const subEl = document.getElementById("status-subtitle");
                if (subEl) subEl.textContent = "Oracle Cloud Sunucu Sağlığı & " + nSeeds + "-Seed AI Ensemble (5M Binance Futures Testnet) Canlı Takip";
                const botsHeading = document.getElementById("bots-heading");
-               if (botsHeading) botsHeading.replaceChildren(el("i", "fas fa-robot"), document.createTextNode(" Liq AI Bot V3.2 · " + nSeeds + "-Seed Oylama & Canlı Sinyaller (5M Kapalı Mum)"));
+               if (botsHeading) botsHeading.replaceChildren(el("i", "fas fa-robot"), document.createTextNode(" " + (tr.brand || "zekAI") + " V3.2 · " + nSeeds + "-Seed Oylama & Canlı Sinyaller (5M Kapalı Mum)"));
                const archHeading = document.getElementById("arch-heading");
                if (archHeading) archHeading.replaceChildren(el("i", "fas fa-diagram-project"), document.createTextNode(" Nöral Ağ & Karar Ormanı Mimarisi (" + paramsM + "M Parametre · " + treesStr + " Ağaç)"));
 

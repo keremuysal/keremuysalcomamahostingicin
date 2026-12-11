@@ -1,5 +1,5 @@
 /**
- * Liq AI Bot V3.2 — Interactive Neural Network & Decision Forest Visualizer
+ * zekAI V3.2 — Interactive Neural Network & Decision Forest Visualizer
  * Built from verified on-disk V3.2 model weights (Active S4: Seed 1337 + Seed 2026; Archive: Seed 42)
  * Active 2-Seed Ensemble: 1,887,586 neural parameters + 7,200 LightGBM decision trees (453,600 leaves)
  * Supports live Oracle telemetry (5m_eth / 5m_xrp) + interactive scenario simulation.
@@ -93,7 +93,7 @@
          scenarioLabel: "Akış / Senaryo",
          pause: "Durdur",
          play: "Oynat",
-         canvasAria: "Liq AI Bot V3.2 2-Seed Ensemble 1.89 milyon nöral parametre ve 7.200 LightGBM karar ağacı etkileşimli görselleştirmesi",
+         canvasAria: "zekAI V3.2 2-Seed Ensemble 1.89 milyon nöral parametre ve 7.200 LightGBM karar ağacı etkileşimli görselleştirmesi",
          hintLeft: "Katmanlara tıkla, üzerine gel veya klavyede Sol/Sağ ok tuşlarıyla gez.",
          hintRightDefault: "Gerçek eğitilmiş PyTorch + LightGBM ağırlıkları",
          paramUnit: "param",
@@ -206,7 +206,7 @@
          scenarioLabel: "Feed / Scenario",
          pause: "Pause",
          play: "Play",
-         canvasAria: "Interactive visualization of Liq AI Bot V3.2 2-Seed Ensemble with 1.89 million neural parameters and 7,200 LightGBM decision trees",
+         canvasAria: "Interactive visualization of zekAI V3.2 2-Seed Ensemble with 1.89 million neural parameters and 7,200 LightGBM decision trees",
          hintLeft: "Click, hover, or use Left/Right arrow keys on the diagram to inspect layers.",
          hintRightDefault: "Real trained PyTorch + LightGBM weights",
          paramUnit: "params",
