@@ -486,8 +486,8 @@
          <div class="container">
             <div class="row">
                <div class="title text-center">
-                  <h1>SYSTEM &amp; zekAI V3.2 STATUS</h1>
-                  <p id="status-subtitle">Oracle Cloud Server Health &amp; zekAI 2-Seed Ensemble (5M Binance Futures Testnet) Monitor</p>
+                  <h1 id="main-title">SYSTEM &amp; zekAI V5 STATUS</h1>
+                  <p id="status-subtitle">Oracle Cloud Server Health &amp; zekAI 5-Arch Ensemble (5M Binance Futures Testnet) Monitor</p>
                </div>
             </div>
 
@@ -532,7 +532,7 @@
                <div class="empty-state">Loading position telemetry...</div>
             </div>
 
-            <h2 id="bots-heading" class="section-heading"><i class="fas fa-robot" aria-hidden="true"></i> zekAI V3.2 · 2-Seed Voting &amp; Live Signals (5M Closed Candle)</h2>
+            <h2 id="bots-heading" class="section-heading"><i class="fas fa-robot" aria-hidden="true"></i> zekAI V5 · 5-Arch Voting &amp; Live Signals (5M Closed Candle)</h2>
             <div id="bots-container" class="two-col-grid"></div>
 
             <h2 id="arch-heading" class="section-heading"><i class="fas fa-diagram-project" aria-hidden="true"></i> Neural Network &amp; Decision Forest Architecture (1.89M Params · 7,200 Trees)</h2>
@@ -542,7 +542,7 @@
             <div class="dash-card" style="padding: 0; overflow: hidden;">
                <div tabindex="0" role="region" aria-labelledby="trades-caption" class="table-wrapper">
                   <table class="data-table">
-                     <caption id="trades-caption">zekAI V3.2 Binance Futures Testnet executed trades history</caption>
+                     <caption id="trades-caption">zekAI Binance Futures Testnet executed trades history</caption>
                      <thead>
                         <tr>
                            <th scope="col">Timestamp</th>
@@ -746,13 +746,29 @@
             });
          }
 
-         function renderPositions(positions, ens, cfg) {
+         function getEngineMeta(tr, ens, cfg) {
+            const botVer = String((ens && ens.bot_version) || "");
+            const engStr = String((tr && tr.engine) || "");
+            const isV5 = botVer.toUpperCase().startsWith("V5") || engStr.toUpperCase().includes("V5");
+            const nUnits = Number((ens && ens.n_seeds) || (ens && Array.isArray(ens.seeds) && ens.seeds.length)) || (isV5 ? 5 : 2);
+            const voteThr = (ens && ens.vote_threshold) || (isV5 ? 3 : nUnits);
+            const voteLabel = (cfg && cfg.vote_threshold) || (voteThr + "/" + nUnits);
+            return {
+               isV5,
+               verTag: isV5 ? "V5" : "V3.2",
+               nUnits,
+               unitLabel: isV5 ? (nUnits + "-Arch") : (nUnits + "-Seed"),
+               voteLabel,
+               stackLabel: isV5 ? "LGBM × 3 + Transformer + TCN-GRU" : "LGBM + TCN-Attn + PPO"
+            };
+         }
+
+         function renderPositions(positions, ens, cfg, meta) {
             const wrap = document.getElementById("positions-container");
             wrap.replaceChildren();
             if (!positions || positions.length === 0) {
-               const nSeeds = (ens && ens.n_seeds) || (ens && Array.isArray(ens.seeds) && ens.seeds.length) || 2;
-               const voteLabel = (cfg && cfg.vote_threshold) || (nSeeds + "/" + nSeeds);
-               wrap.appendChild(el("div", "empty-state", "No open positions — " + nSeeds + "-Seed V3.2 Ensemble (ETH & XRP) is waiting for the next closed 5M candle " + voteLabel + " majority consensus."));
+               const m = meta || getEngineMeta({}, ens, cfg);
+               wrap.appendChild(el("div", "empty-state", "No open positions — " + m.unitLabel + " " + m.verTag + " Ensemble (ETH & XRP) is waiting for the next closed 5M candle " + m.voteLabel + " majority consensus."));
                return;
             }
             const grid = el("div", "two-col-grid");
@@ -794,12 +810,11 @@
             return el("span", "badge badge-neutral", "Neutral");
          }
 
-         function renderBots(bots, ens, cfg) {
+         function renderBots(bots, ens, cfg, meta) {
             const wrap = document.getElementById("bots-container");
             wrap.replaceChildren();
             if (!bots) return;
-            const nSeeds = (ens && ens.n_seeds) || (ens && Array.isArray(ens.seeds) && ens.seeds.length) || 2;
-            const voteLabel = (cfg && cfg.vote_threshold) || (nSeeds + "/" + nSeeds);
+            const m = meta || getEngineMeta({}, ens, cfg);
             const preferred = ["5m_eth", "5m_xrp", "1h", "4h", "1m_sol", "1m_xrp", "5m_doge"];
             const keys = preferred.filter(k => bots[k]).concat(
                Object.keys(bots).filter(k => !preferred.includes(k))
@@ -810,8 +825,8 @@
                const tf = (b.timeframe || key).toUpperCase();
                const card = el("div", "dash-card");
                const header = el("div", "bot-card-header");
-               const isAi = b.role === "LIQ_AI_V32_ENSEMBLE";
-               const titleText = tf + " · " + b.symbol + (isAi ? " (V3.2 Ensemble)" : (b.role === "TESTNET_FAST" ? " (Fast Testnet)" : ""));
+               const isAi = b.role === "LIQ_AI_V32_ENSEMBLE" || String(b.role || "").includes("ENSEMBLE");
+               const titleText = tf + " · " + b.symbol + (isAi ? (" (" + m.verTag + " Ensemble)") : (b.role === "TESTNET_FAST" ? " (Fast Testnet)" : ""));
                header.appendChild(el("span", "bot-title", titleText));
                const sig = b.signal || "WAIT_HOLD";
                const badgeText = b.consensus_label || ("Signal: " + sig);
@@ -822,7 +837,7 @@
                const ap = b.local_active_position;
                const posLabel = ap
                   ? ap.side + (ap.leverage ? " " + ap.leverage + "x" : "") + " @ " + fmtPrice(ap.entry_price) + " (SL: " + fmtPrice(ap.sl_price) + ")"
-                  : "Flat (Waiting " + voteLabel + " consensus)";
+                  : "Flat (Waiting " + m.voteLabel + " consensus)";
 
                const kv = el("div", "kv-list");
                const pairs = isAi ? [
@@ -855,7 +870,8 @@
 
                if (Array.isArray(b.agent_votes) && b.agent_votes.length > 0) {
                   const vbox = el("div", "seed-votes-box");
-                  vbox.appendChild(el("div", "seed-votes-title", b.agent_votes.length + "-Seed Agent Voting (LGBM + TCN-Attn + PPO)"));
+                  const voteUnit = m.isV5 ? "-Arch Agent Voting (" + m.stackLabel + ")" : "-Seed Agent Voting (" + m.stackLabel + ")";
+                  vbox.appendChild(el("div", "seed-votes-title", b.agent_votes.length + voteUnit));
                   const vgrid = el("div", "seed-votes-grid");
                   b.agent_votes.forEach(v => {
                      const chip = el("div", "seed-vote-chip");
@@ -1043,19 +1059,26 @@
                document.getElementById("kpi-capital").textContent = "Return: " + fmtNum(acc.net_return_pct, 3) + "% (Initial: " + fmtNum(acc.initial_capital, 0) + " USDT)";
 
                const ens = tr.liq_ai_ensemble || {};
-               const nSeeds = Number(ens.n_seeds) || (Array.isArray(ens.seeds) && ens.seeds.length) || 2;
-               const paramsM = (nSeeds * 0.943793).toFixed(2);
-               const treesStr = (nSeeds * 3600).toLocaleString(LOCALE);
+               const meta = getEngineMeta(tr, ens, tr.risk_config);
+               const brand = tr.brand || "zekAI";
+               document.title = "Kerem Uysal | System & " + brand + " " + meta.verTag + " Status";
+               const titleEl = document.getElementById("main-title");
+               if (titleEl) titleEl.textContent = "SYSTEM & " + brand + " " + meta.verTag + " STATUS";
                const subEl = document.getElementById("status-subtitle");
-               if (subEl) subEl.textContent = "Oracle Cloud Server Health & " + nSeeds + "-Seed AI Ensemble (5M Binance Futures Testnet) Monitor";
+               if (subEl) subEl.textContent = "Oracle Cloud Server Health & " + meta.unitLabel + " " + brand + " " + meta.verTag + " (" + meta.voteLabel + " · 5M Binance Futures Testnet) Monitor";
                const botsHeading = document.getElementById("bots-heading");
-               if (botsHeading) botsHeading.replaceChildren(el("i", "fas fa-robot"), document.createTextNode(" " + (tr.brand || "zekAI") + " V3.2 · " + nSeeds + "-Seed Voting & Live Signals (5M Closed Candle)"));
+               if (botsHeading) botsHeading.replaceChildren(el("i", "fas fa-robot"), document.createTextNode(" " + brand + " " + meta.verTag + " · " + meta.unitLabel + " Voting & Live Signals (5M Closed Candle)"));
                const archHeading = document.getElementById("arch-heading");
-               if (archHeading) archHeading.replaceChildren(el("i", "fas fa-diagram-project"), document.createTextNode(" Neural Network & Decision Forest Architecture (" + paramsM + "M Params · " + treesStr + " Trees)"));
+               if (archHeading) {
+                  const archTxt = meta.isV5
+                     ? (" Multi-Architecture Ensemble (" + meta.stackLabel + " · " + meta.voteLabel + " Vote)")
+                     : (" Neural Network & Decision Forest Architecture (" + (meta.nUnits * 0.943793).toFixed(2) + "M Params · " + (meta.nUnits * 3600).toLocaleString(LOCALE) + " Trees)");
+                  archHeading.replaceChildren(el("i", "fas fa-diagram-project"), document.createTextNode(archTxt));
+               }
 
                renderRiskBadges(tr.risk_config);
-               renderPositions(tr.positions, ens, tr.risk_config);
-               renderBots(tr.bots, ens, tr.risk_config);
+               renderPositions(tr.positions, ens, tr.risk_config, meta);
+               renderBots(tr.bots, ens, tr.risk_config, meta);
                if (window.LiqNeuralViz) window.LiqNeuralViz.updateLive(tr.bots, ens);
                renderTrades(tr.recent_trades);
                renderServer(data.server);
