@@ -1,0 +1,261 @@
+<!--
+* Author:    Kerem Uysal
+* Created:   29.12.2026
+* Version:   3.0 (2026 Overhaul)
+* 𝓚𝓮𝓻𝓮𝓶 𝓤𝔂𝓼𝓪𝓵
+-->
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="keywords" content="Kerem Uysal, Blog, eduroam, eduroam sertifikası, universal eduroam certificate, BTÜ eduroam, Koç eduroam, GSÜ eduroam, RADIUS, EAP-TTLS, PEAP, mobileconfig, Wi-Fi">
+    <meta name="description" content="Üniversitenizin eduroam sertifikası çalışmıyor veya başka kampüslerde internetsiz kalıyorsanız: RADIUS, EAP-TTLS/PEAP analizi ve tüm üniversitelerde çalışan açık kaynaklı evrensel eduroam profili.">
+    <meta name="author" content="Kerem Uysal">
+    <title>Evrensel eduroam Sertifikası: Tüm Üniversitelerde Çalışan Profil | Kerem Uysal Blog</title>
+
+    <link rel="canonical" href="https://keremuysal.com/evrensel-eduroam-sertifikasi.html" />
+    <link rel="alternate" hreflang="tr" href="https://keremuysal.com/evrensel-eduroam-sertifikasi.html" />
+    <link rel="alternate" hreflang="en" href="https://keremuysal.com/en/universal-eduroam-certificate.html" />
+    <link rel="alternate" hreflang="x-default" href="https://keremuysal.com/evrensel-eduroam-sertifikasi.html" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://keremuysal.com/evrensel-eduroam-sertifikasi.html" />
+    <meta property="og:title" content="Evrensel eduroam Sertifikası: Tüm Üniversitelerde Çalışan Açık Kaynak Profil | Kerem Uysal Blog" />
+    <meta property="og:description" content="Üniversitelerin eduroam sertifikaları neden bozulur veya tek okula kilitlenir? 802.1X/RADIUS protokol analizi ve iOS, macOS, Windows için evrensel eduroam profili." />
+    <meta property="og:image" content="https://keremuysal.com/img/og-image.jpg" />
+
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:url" content="https://keremuysal.com/evrensel-eduroam-sertifikasi.html" />
+    <meta property="twitter:title" content="Evrensel eduroam Sertifikası: Tüm Üniversitelerde Çalışan Açık Kaynak Profil | Kerem Uysal Blog" />
+    <meta property="twitter:description" content="Üniversitelerin eduroam sertifikaları neden bozulur veya tek okula kilitlenir? 802.1X/RADIUS protokol analizi ve iOS, macOS, Windows için evrensel eduroam profili." />
+    <meta property="twitter:image" content="https://keremuysal.com/img/og-image.jpg" />
+
+    <link type="image/x-icon" rel="shortcut icon" href="/img/galaktik.webp" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lobster&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <link rel="stylesheet" href="/css/style.css" />
+    <link rel="stylesheet" href="/css/blogcss.css" />
+
+    <!-- FOUC Prevention Script -->
+    <script>
+      (function() {
+         const savedTheme = localStorage.getItem('theme');
+         const sysDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+         if (savedTheme === 'dark' || (!savedTheme && sysDark)) {
+            document.documentElement.setAttribute('data-theme', 'dark');
+         } else {
+            document.documentElement.setAttribute('data-theme', 'light');
+         }
+      })();
+    </script>
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://keremuysal.com/evrensel-eduroam-sertifikasi.html"
+      },
+      "headline": "Evrensel eduroam Sertifikası: Üniversitelerin Profilleri Neden Çalışmıyor ve Her Yerde Çalışan Açık Kaynak Çözüm",
+      "description": "Üniversitelerin eduroam sertifikaları neden bozulur veya tek okula kilitlenir? 802.1X/RADIUS analizi ve iOS, macOS, Windows için evrensel eduroam profili.",
+      "image": "https://keremuysal.com/img/og-image.jpg",
+      "author": {
+        "@type": "Person",
+        "name": "Kerem Uysal",
+        "url": "https://keremuysal.com"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Kerem Uysal Blog",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://keremuysal.com/img/galaktik.webp"
+        }
+      },
+      "datePublished": "2026-12-29",
+      "dateModified": "2026-12-29"
+    }
+    </script>
+</head>
+<body>
+    <header>
+      <div class="container">
+          <div class="row">
+              <div class="brand-name">
+                  <a href="/" class="logo">Kerem Uysal</a>
+              </div>
+
+              <nav class="navbar">
+                  <ul>
+                      <li><a href="/">Anasayfa</a></li>
+                      <li><a href="/muzik.html">Müzik Portfolyo</a></li>
+                      <li><a href="/blog.html" class="active">Blog</a></li>
+                      <li><a href="/updates.html">Güncellemeler</a></li>
+                  </ul>
+              </nav>
+
+              <div class="header-right">
+                  <ul class="language">
+                      <li><a href="/en/universal-eduroam-certificate.html">EN</a></li>
+                      <li><a href="/evrensel-eduroam-sertifikasi.html" class="active2">TR</a></li>
+                  </ul>
+                  <button class="hamburger" aria-label="Menüyü aç/kapat" aria-expanded="false">
+                      <i class="fas fa-bars"></i>
+                  </button>
+              </div>
+          </div>
+      </div>
+    </header>
+
+    <main>
+      <article id="blog-post">
+          <div class="container">
+              <div class="row">
+                  <div class="blog-content">
+                    <header class="blog-header">
+                        <h1>Evrensel eduroam Sertifikası: Üniversitelerin Profilleri Neden Çalışmıyor ve Her Yerde Çalışan Açık Kaynak Çözüm</h1>
+                        <div class="blog-meta">
+                            <span><i class="far fa-calendar-alt"></i> 29 Aralık 2026</span>
+                            <span><i class="far fa-user"></i> Kerem Uysal</span>
+                            <span><i class="fas fa-tag"></i> Ağ Teknolojileri, Açık Kaynak, eduroam</span>
+                        </div>
+                    </header>
+
+                    <blockquote class="author-note">
+                        <p>Bu yazıda incelenen ve tüm üniversiteler için hazırlanan açık kaynaklı evrensel eduroam profillerine doğrudan <a href="https://github.com/keremuysal/universal-eduroam-certificate" target="_blank" rel="noopener noreferrer"><strong>GitHub: keremuysal/universal-eduroam-certificate</strong></a> adresinden ulaşabilirsiniz.</p>
+                    </blockquote>
+
+                    <h2>Problem: Kampüslerde Bitmeyen eduroam Çilesi</h2>
+                    <p>Farklı üniversitelerin kampüslerinde çalışan, staj yapan veya konferanslara katılan neredeyse her öğrencinin ortak bir kabusu vardır: <strong>eduroam'a bağlanamamak</strong>. Kimi üniversitenin resmi sitesinde paylaştığı sertifika dosyası güncel işletim sistemlerinde hiç çalışmaz; kimi üniversitenin profili ise yalnızca kendi e-posta uzantısına kilitlidir ve başka bir üniversite hesabıyla bağlanmaya izin vermez.</p>
+                    <p>Uzun süre BTÜ, Koç ve diğer kampüslerde bu sorunla boğuşurken ilginç bir şey fark ettim: Galatasaray Üniversitesi'nin yayınladığı <code>eduroam.mobileconfig</code> dosyası neredeyse bütün üniversitelerde ve farklı üniversite mailleriyle sorunsuz çalışıyordu. Peki ama <em>neden?</em></p>
+
+                    <h2>Perde Arkası: eduroam Aslında Nasıl Çalışır?</h2>
+                    <p>Hangi üniversitenin kampüsünde olursanız olun, <code>eduroam</code> ağına bağlanırken girdiğiniz e-posta uzantısı (<code>@btu.edu.tr</code>, <code>@ku.edu.tr</code> vb.) ULAKBİM ve uluslararası eduroam federasyonu tarafından okunur ve kimlik doğrulama isteğiniz doğrudan <strong>kendi üniversitenizin RADIUS sunucusuna</strong> yönlendirilir.</p>
+                    <p>Birçok üniversitenin resmi kurulum profilleri şu üç sebepten biri yüzünden bozulur:</p>
+                    <ul>
+                        <li><strong>Süresi dolmuş veya eski Kök CA sertifikası:</strong> Üniversite RADIUS sunucusunun sertifikasını yeniler (örneğin GEANT TCS üzerinden Sectigo'dan HARICA'ya geçiş), ancak web sayfasındaki eski <code>.mobileconfig</code> güncellenmez.</li>
+                        <li><strong>Sıkı alan adı ve dış kimlik kilidi:</strong> Profilde <code>TLSTrustedServerNames</code> ve <code>OuterIdentity</code> yalnızca o üniversiteye (ör. <code>*.ku.edu.tr</code>) kilitlenmiştir; başka bir okulun mailiyle giriş yapıldığında cihaz bağlantıyı anında reddeder.</li>
+                        <li><strong>Eski TLS sürümü sınırı:</strong> 2018–2020 döneminde oluşturulmuş bazı profillerde <code>TLSMaximumVersion</code> değeri <code>1.0</code> olarak sabitlenmiştir; bu da yalnızca TLS 1.2/1.3 kabul eden modern sunucularda veya yeni iOS/macOS sürümlerinde sorun çıkarır.</li>
+                    </ul>
+
+                    <h2>GSÜ Profilini İncelediğimizde Ortaya Çıkan Gerçek</h2>
+                    <p><code>eduroam.gsu.edu.tr</code> üzerinden indirilen <code>.mobileconfig</code> dosyasını açıp XML yapısını incelediğimizde sürpriz bir gerçekle karşılaştık: Dosyanın içinde <strong>aslında hiçbir X.509 sertifikası yoktu</strong>. Sadece 40 satırlık, alan adı kilidi (<code>TLSTrustedServerNames</code>) ve dış kimlik kilidi (<code>OuterIdentity</code>) içermeyen yalın bir <code>EAP-TTLS / PAP</code> profiliydi.</p>
+                    <p>Ancak 2018'den kalma bu dosyanın iki önemli eksiği vardı: <code>TLSMaximumVersion = 1.0</code> ile sınırlandırılmıştı ve Microsoft Active Directory/NPS tabanlı üniversitelerin kullandığı <strong>PEAP (Type 25)</strong> protokolünü desteklemiyordu.</p>
+
+                    <h2>Evrensel Çözüm: universal-eduroam-certificate</h2>
+                    <p>Bu teknik analizden yola çıkarak, tüm dünyadaki üniversitelerde ve farklı kurumsal e-posta adresleriyle çalışacak şekilde modernize edilmiş açık kaynaklı profil paketini hazırladım:</p>
+
+                    <div class="table-container">
+                        <table class="blog-table">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Özellik</th>
+                                    <th scope="col">Klasik Eski Profiller</th>
+                                    <th scope="col">Evrensel Profil (v1)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>EAP Protokolleri</td>
+                                    <td>Tek protokol (sadece TTLS veya sadece PEAP)</td>
+                                    <td>Çift protokol: <strong>EAP-TTLS (21) + PEAP (25)</strong></td>
+                                </tr>
+                                <tr>
+                                    <td>TLS Sürüm Aralığı</td>
+                                    <td>Çoğunlukla TLS 1.0 sabit</td>
+                                    <td><strong>TLS 1.0 – 1.3</strong> (otomatik müzakere)</td>
+                                </tr>
+                                <tr>
+                                    <td>Üniversite / Mail Kilidi</td>
+                                    <td>Tek kuruma kilitli</td>
+                                    <td><strong>Kilitsiz</strong> (tüm kurumsal maillerle uyumlu)</td>
+                                </tr>
+                                <tr>
+                                    <td>Platform Desteği</td>
+                                    <td>Genellikle tek işletim sistemi</td>
+                                    <td><strong>iOS, iPadOS, macOS, Windows 10/11</strong> + Android rehberi</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h2>Hızlı Kurulum</h2>
+                    <h3>iPhone / iPad (iOS / iPadOS) ve macOS</h3>
+                    <ol>
+                        <li>Varsa eski <code>eduroam</code> profillerini silin (<em>Ayarlar &gt; Genel &gt; VPN ve Aygıt Yönetimi</em>).</li>
+                        <li><strong>Safari</strong> ile doğrudan ana profili indirin: <a href="https://raw.githubusercontent.com/keremuysal/universal-eduroam-certificate/main/profiles/apple/eduroam-universal.mobileconfig" target="_blank" rel="noopener noreferrer"><strong>eduroam-universal.mobileconfig İndir</strong></a>.</li>
+                        <li><em>Ayarlar &gt; Profil İndirildi</em> ekranından <strong>Yükle</strong> deyin.</li>
+                        <li>Wi-Fi listesinden <code>eduroam</code> ağına bağlanıp üniversite e-postanızı ve şifrenizi girin. İlk bağlantıda çıkan sertifika ekranında <strong>Güven (Trust)</strong> deyin.</li>
+                    </ol>
+
+                    <h3>Windows 10 / 11</h3>
+                    <p><a href="https://github.com/keremuysal/universal-eduroam-certificate" target="_blank" rel="noopener noreferrer">GitHub reposundaki</a> <code>profiles/windows/</code> klasörünü indirip <code>install-windows.bat</code> dosyasını çalıştırabilir veya PowerShell üzerinden doğrudan profil ekleyebilirsiniz:</p>
+                    <pre><code># Türkiye ve Avrupa'daki çoğu üniversite (EAP-TTLS / PAP):
+netsh wlan add profile filename="eduroam-ttls-pap.xml"
+
+# Microsoft AD / NPS kullanan üniversiteler (PEAP / MSCHAPv2):
+netsh wlan add profile filename="eduroam-peap.xml"</code></pre>
+
+                    <h3>Android (Profil Gerekmez)</h3>
+                    <p>Wi-Fi listesinden <code>eduroam</code> ağına dokunup <strong>EAP yöntemi: TTLS</strong> (çalışmazsa <strong>PEAP</strong>), <strong>Aşama 2: PAP</strong> (PEAP için <strong>MSCHAPV2</strong>), <strong>CA sertifikası: Sistem sertifikalarını kullan</strong>, <strong>Alan adı:</strong> kendi üniversitenizin alan adı (ör. <code>btu.edu.tr</code>) ve <strong>Kimlik:</strong> tam üniversite e-postanız şeklinde girmeniz yeterlidir.</p>
+
+                    <h2>Uyumluluk ve Güvenlik Notu</h2>
+                    <ul>
+                        <li><strong>Uyumluluk (~%90–95):</strong> Kullanıcı adı ve şifre ile giriş kabul eden tüm üniversitelerde (<code>EAP-TTLS/PAP</code>, <code>EAP-TTLS/MSCHAPv2</code>, <code>PEAP/MSCHAPv2</code>) ve <strong>dünyadaki tüm eduroam kampüslerinde</strong> çalışır. Yalnızca şifreyle girişi tamamen kapatıp kişiye özel istemci sertifikası (<code>EAP-TLS / .p12</code>) zorunlu kılan nadir üniversitelerin kendi hesapları istisnadır.</li>
+                        <li><strong>Güvenlik:</strong> Profilde sabit bir sunucu alan adı kilidi bulunmadığı için, ilk bağlantıda karşınıza çıkan sertifika uyarısında sunucu adının kendi üniversitenize ait olduğunu (ör. <code>radius.btu.edu.tr</code>) gözle doğrulayıp <strong>Güven</strong> demeniz önerilir.</li>
+                    </ul>
+
+                    <p style="display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px;">
+                        <a href="https://github.com/keremuysal/universal-eduroam-certificate" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="padding: 10px 20px; font-size: 14px;"><i class="fab fa-github"></i> GitHub Reposunu İncele</a>
+                        <a href="/blog.html" class="btn btn-primary" style="padding: 10px 20px; font-size: 14px;"><i class="fas fa-arrow-left"></i> Blog Listesine Geri Dön</a>
+                    </p>
+
+                    <div style="margin-top: 40px; padding: 20px; background: var(--background-dark); border-radius: 8px; border: 1px solid var(--border-light);">
+                        <p style="margin: 0; font-size: 14px; color: var(--text-muted);">
+                            <strong>Yazar:</strong> Kerem Uysal &nbsp;|&nbsp;
+                            <strong>İletişim:</strong> <a href="mailto:info@keremuysal.com">info@keremuysal.com</a>
+                        </p>
+                    </div>
+                  </div>
+              </div>
+          </div>
+      </article>
+    </main>
+
+    <footer>
+      <div class="container">
+         <div class="footer-logo">Kerem Uysal</div>
+         <div class="social">
+            <a href="https://github.com/keremuysal" aria-label="GitHub hesabım" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i></a>
+            <a href="https://www.linkedin.com/in/akeremuysal" aria-label="LinkedIn hesabım" target="_blank" rel="noopener noreferrer"><i class="fab fa-linkedin"></i></a>
+            <a href="https://twitter.com/keremuysaljpg" aria-label="Twitter hesabım" target="_blank" rel="noopener noreferrer"><i class="fab fa-twitter"></i></a>
+            <a href="https://www.instagram.com/keremuysaljpg/" aria-label="Instagram hesabım" target="_blank" rel="noopener noreferrer"><i class="fab fa-instagram"></i></a>
+            <a href="https://www.youtube.com/keremuysal" aria-label="YouTube kanalım" target="_blank" rel="noopener noreferrer"><i class="fab fa-youtube"></i></a>
+         </div>
+         <div class="footer-links">
+            <a href="/updates.html">Site Güncellemeleri</a>
+            <a href="/sitemap.xml">Site Haritası</a>
+            <a href="/robots.txt">Robots.txt</a>
+         </div>
+         <div class="copyright">
+            <div class="renewable-container">
+               <img src="/img/100.webp" alt="Yenilenebilir Enerji" width="28" height="28" loading="lazy">
+               <span class="renewable-energy">Bu sitede %100 yenilenebilir enerji kullanılmaktadır.</span>
+            </div>
+            <p>© <span id="year">2026</span> | Kerem Uysal. Tüm hakları saklıdır. (v3.0)</p>
+         </div>
+      </div>
+    </footer>
+
+    <button id="theme-toggle" class="theme-toggle" aria-label="Temayı değiştir" title="Temayı değiştir">
+      <i class="fas fa-moon"></i>
+      <i class="fas fa-sun"></i>
+    </button>
+
+    <script src="/js/app.js" defer></script>
+</body>
+</html>

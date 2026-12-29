@@ -1,0 +1,254 @@
+<!--
+* Author:    Kerem Uysal
+* Created:   29.12.2026
+* Version:   3.0 (2026 Overhaul)
+* 𝓚𝓮𝓻𝓮𝓶 𝓤𝔂𝓼𝓪𝓵
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="keywords" content="Kerem Uysal, Blog, eduroam, universal eduroam certificate, eduroam profile, mobileconfig, RADIUS, EAP-TTLS, PEAP, Wi-Fi, 802.1X">
+    <meta name="description" content="Why university eduroam certificates break or lock you out, how 802.1X/RADIUS roaming actually works, and an open-source universal eduroam profile for iOS, macOS, and Windows.">
+    <meta name="author" content="Kerem Uysal">
+    <title>Universal eduroam Certificate: One Open-Source Profile for Campuses Worldwide | Kerem Uysal Blog</title>
+
+    <link rel="canonical" href="https://keremuysal.com/en/universal-eduroam-certificate.html" />
+    <link rel="alternate" hreflang="tr" href="https://keremuysal.com/evrensel-eduroam-sertifikasi.html" />
+    <link rel="alternate" hreflang="en" href="https://keremuysal.com/en/universal-eduroam-certificate.html" />
+    <link rel="alternate" hreflang="x-default" href="https://keremuysal.com/evrensel-eduroam-sertifikasi.html" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://keremuysal.com/en/universal-eduroam-certificate.html" />
+    <meta property="og:title" content="Universal eduroam Certificate: One Open-Source Profile for Campuses Worldwide | Kerem Uysal Blog" />
+    <meta property="og:description" content="Why university eduroam certificates fail, how 802.1X/RADIUS roaming works under the hood, and an open-source universal eduroam profile for iOS, macOS, and Windows." />
+    <meta property="og:image" content="https://keremuysal.com/img/og-image.jpg" />
+
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:url" content="https://keremuysal.com/en/universal-eduroam-certificate.html" />
+    <meta property="twitter:title" content="Universal eduroam Certificate: One Open-Source Profile for Campuses Worldwide | Kerem Uysal Blog" />
+    <meta property="twitter:description" content="Why university eduroam certificates fail, how 802.1X/RADIUS roaming works under the hood, and an open-source universal eduroam profile for iOS, macOS, and Windows." />
+    <meta property="twitter:image" content="https://keremuysal.com/img/og-image.jpg" />
+
+    <link type="image/x-icon" rel="shortcut icon" href="/img/galaktik.webp" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lobster&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <link rel="stylesheet" href="/css/style.css" />
+    <link rel="stylesheet" href="/css/blogcss.css" />
+
+    <!-- FOUC Prevention Script -->
+    <script>
+      (function() {
+         const savedTheme = localStorage.getItem('theme');
+         const sysDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+         if (savedTheme === 'dark' || (!savedTheme && sysDark)) {
+            document.documentElement.setAttribute('data-theme', 'dark');
+         } else {
+            document.documentElement.setAttribute('data-theme', 'light');
+         }
+      })();
+    </script>
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": "https://keremuysal.com/en/universal-eduroam-certificate.html"
+      },
+      "headline": "Universal eduroam Certificate: Why University Profiles Break and an Open-Source Solution That Works Everywhere",
+      "description": "Why university eduroam certificates fail, how 802.1X/RADIUS roaming works under the hood, and an open-source universal eduroam profile for iOS, macOS, and Windows.",
+      "image": "https://keremuysal.com/img/og-image.jpg",
+      "author": {
+        "@type": "Person",
+        "name": "Kerem Uysal",
+        "url": "https://keremuysal.com"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Kerem Uysal Blog",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://keremuysal.com/img/galaktik.webp"
+        }
+      },
+      "datePublished": "2026-12-29",
+      "dateModified": "2026-12-29"
+    }
+    </script>
+</head>
+<body>
+    <header>
+      <div class="container">
+          <div class="row">
+              <div class="brand-name">
+                  <a href="/en/index.html" class="logo">Kerem Uysal</a>
+              </div>
+
+              <nav class="navbar">
+                  <ul>
+                      <li><a href="/en/index.html">Home</a></li>
+                      <li><a href="/en/muzik.html">Music Portfolio</a></li>
+                      <li><a href="/en/blog.html" class="active">Blog</a></li>
+                      <li><a href="/en/updates.html">Updates</a></li>
+                  </ul>
+              </nav>
+
+              <div class="header-right">
+                  <ul class="language">
+                      <li><a href="/en/universal-eduroam-certificate.html" class="active2">EN</a></li>
+                      <li><a href="/evrensel-eduroam-sertifikasi.html">TR</a></li>
+                  </ul>
+                  <button class="hamburger" aria-label="Toggle menu" aria-expanded="false">
+                      <i class="fas fa-bars"></i>
+                  </button>
+              </div>
+          </div>
+      </div>
+    </header>
+
+    <main>
+      <article id="blog-post">
+          <div class="container">
+              <div class="row">
+                  <div class="blog-content">
+                    <header class="blog-header">
+                        <h1>Universal eduroam Certificate: Why University Profiles Break and an Open-Source Solution That Works Everywhere</h1>
+                        <div class="blog-meta">
+                            <span><i class="far fa-calendar-alt"></i> December 29, 2026</span>
+                            <span><i class="far fa-user"></i> Kerem Uysal</span>
+                            <span><i class="fas fa-tag"></i> Networking, Open Source, eduroam</span>
+                        </div>
+                    </header>
+
+                    <blockquote class="author-note">
+                        <p>The open-source universal eduroam profiles discussed in this article are available on <a href="https://github.com/keremuysal/universal-eduroam-certificate" target="_blank" rel="noopener noreferrer"><strong>GitHub: keremuysal/universal-eduroam-certificate</strong></a>.</p>
+                    </blockquote>
+
+                    <h2>The Problem: Stranded Without Wi-Fi on Campus</h2>
+                    <p>Almost every student or researcher who visits multiple universities has experienced the frustration of <strong>eduroam failing to connect</strong>. Some institutions host outdated certificates that silently fail on modern operating systems, while others lock their configuration profile strictly to their own domain, rejecting credentials from any other university.</p>
+                    <p>After dealing with broken profiles across campuses, I noticed an intriguing pattern: Galatasaray University's <code>eduroam.mobileconfig</code> file worked across virtually every university and institutional email. Inspecting its XML revealed exactly why.</p>
+
+                    <h2>Under the Hood: How eduroam 802.1X / RADIUS Actually Works</h2>
+                    <p>No matter which campus you are physically standing on, your authentication request is routed by your email realm (e.g., <code>@university.edu</code>) through national and international eduroam proxies back to <strong>your home university's RADIUS server</strong>.</p>
+                    <p>Official campus installers typically break for three reasons:</p>
+                    <ul>
+                        <li><strong>Expired or mismatched Root CA:</strong> The university upgrades its RADIUS server certificate (such as migrating from Sectigo to HARICA under GEANT TCS), but forgets to update the downloadable profile.</li>
+                        <li><strong>Strict domain &amp; outer identity pinning:</strong> The profile pins <code>TLSTrustedServerNames</code> and <code>OuterIdentity</code> to a single institution, blocking any other university email.</li>
+                        <li><strong>Hardcoded legacy TLS 1.0:</strong> Older profiles pin <code>TLSMaximumVersion = 1.0</code>, breaking compatibility with modern TLS 1.2/1.3-only RADIUS servers and recent OS releases.</li>
+                    </ul>
+
+                    <h2>The Universal Solution</h2>
+                    <p>The Galatasaray profile worked everywhere because it embedded <em>no pinned certificate or domain lock at all</em>—just a clean 40-line <code>EAP-TTLS / PAP</code> configuration. However, it was locked to TLS 1.0 and lacked <strong>PEAP (Type 25)</strong> support for Microsoft Active Directory universities.</p>
+                    <p>I modernized this concept into an open-source, cross-platform repository that covers both major university authentication stacks:</p>
+
+                    <div class="table-container">
+                        <table class="blog-table">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Feature</th>
+                                    <th scope="col">Typical Legacy Profile</th>
+                                    <th scope="col">Universal Profile</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>EAP Methods</td>
+                                    <td>Single method (TTLS or PEAP only)</td>
+                                    <td>Dual-stack: <strong>EAP-TTLS (21) + PEAP (25)</strong></td>
+                                </tr>
+                                <tr>
+                                    <td>TLS Version Range</td>
+                                    <td>Often pinned to TLS 1.0</td>
+                                    <td><strong>TLS 1.0 – 1.3</strong> (automatic negotiation)</td>
+                                </tr>
+                                <tr>
+                                    <td>Domain / Email Lock</td>
+                                    <td>Locked to one institution</td>
+                                    <td><strong>Unlocked</strong> (works with any institutional email)</td>
+                                </tr>
+                                <tr>
+                                    <td>Platforms</td>
+                                    <td>Usually single OS</td>
+                                    <td><strong>iOS, iPadOS, macOS, Windows 10/11</strong> + Android guide</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h2>Quick Setup</h2>
+                    <h3>iPhone / iPad (iOS / iPadOS) &amp; macOS</h3>
+                    <ol>
+                        <li>Remove any old <code>eduroam</code> profiles (<em>Settings &gt; General &gt; VPN &amp; Device Management</em>).</li>
+                        <li>Download directly in <strong>Safari</strong>: <a href="https://raw.githubusercontent.com/keremuysal/universal-eduroam-certificate/main/profiles/apple/eduroam-universal.mobileconfig" target="_blank" rel="noopener noreferrer"><strong>Download eduroam-universal.mobileconfig</strong></a>.</li>
+                        <li>Install from <em>Settings &gt; Profile Downloaded</em>, join <code>eduroam</code> with your university email &amp; password, and tap <strong>Trust</strong> on first connection.</li>
+                    </ol>
+
+                    <h3>Windows 10 / 11</h3>
+                    <p>Download <code>profiles/windows/</code> from the <a href="https://github.com/keremuysal/universal-eduroam-certificate" target="_blank" rel="noopener noreferrer">GitHub repository</a> and run <code>install-windows.bat</code>, or import via PowerShell:</p>
+                    <pre><code># Most European &amp; Turkish universities (EAP-TTLS / PAP):
+netsh wlan add profile filename="eduroam-ttls-pap.xml"
+
+# Microsoft AD / NPS universities (PEAP / MSCHAPv2):
+netsh wlan add profile filename="eduroam-peap.xml"</code></pre>
+
+                    <h2>Compatibility &amp; Security Note</h2>
+                    <ul>
+                        <li><strong>Compatibility (~90–95%):</strong> Works with all universities using username/password authentication (<code>EAP-TTLS/PAP</code>, <code>EAP-TTLS/MSCHAPv2</code>, <code>PEAP/MSCHAPv2</code>) and on <strong>every eduroam campus worldwide</strong> when roaming. The rare exception (~5–10%) is home accounts at institutions that disable passwords completely and require per-user <code>EAP-TLS (.p12)</code> client certificates.</li>
+                        <li><strong>Security:</strong> Because no server hostname is pinned in advance, visually verify that the RADIUS certificate hostname shown on first connection belongs to your home university before tapping <strong>Trust</strong>.</li>
+                    </ul>
+
+                    <p style="display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px;">
+                        <a href="https://github.com/keremuysal/universal-eduroam-certificate" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="padding: 10px 20px; font-size: 14px;"><i class="fab fa-github"></i> View on GitHub</a>
+                        <a href="/en/blog.html" class="btn btn-primary" style="padding: 10px 20px; font-size: 14px;"><i class="fas fa-arrow-left"></i> Back to Blog</a>
+                    </p>
+
+                    <div style="margin-top: 40px; padding: 20px; background: var(--background-dark); border-radius: 8px; border: 1px solid var(--border-light);">
+                        <p style="margin: 0; font-size: 14px; color: var(--text-muted);">
+                            <strong>Author:</strong> Kerem Uysal &nbsp;|&nbsp;
+                            <strong>Contact:</strong> <a href="mailto:info@keremuysal.com">info@keremuysal.com</a>
+                        </p>
+                    </div>
+                  </div>
+              </div>
+          </div>
+      </article>
+    </main>
+
+    <footer>
+      <div class="container">
+         <div class="footer-logo">Kerem Uysal</div>
+         <div class="social">
+            <a href="https://github.com/keremuysal" aria-label="My GitHub Profile" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i></a>
+            <a href="https://www.linkedin.com/in/akeremuysal" aria-label="My LinkedIn Profile" target="_blank" rel="noopener noreferrer"><i class="fab fa-linkedin"></i></a>
+            <a href="https://twitter.com/keremuysaljpg" aria-label="My Twitter Account" target="_blank" rel="noopener noreferrer"><i class="fab fa-twitter"></i></a>
+            <a href="https://www.instagram.com/keremuysaljpg/" aria-label="My Instagram Profile" target="_blank" rel="noopener noreferrer"><i class="fab fa-instagram"></i></a>
+            <a href="https://www.youtube.com/keremuysal" aria-label="My YouTube Channel" target="_blank" rel="noopener noreferrer"><i class="fab fa-youtube"></i></a>
+         </div>
+         <div class="footer-links">
+            <a href="/en/updates.html">Site Updates</a>
+            <a href="/sitemap.xml">Sitemap</a>
+            <a href="/robots.txt">Robots.txt</a>
+         </div>
+         <div class="copyright">
+            <div class="renewable-container">
+               <img src="/img/100.webp" alt="Renewable Energy" width="28" height="28" loading="lazy">
+               <span class="renewable-energy">This site is powered by 100% renewable energy.</span>
+            </div>
+            <p>© <span id="year">2026</span> | Kerem Uysal. All rights reserved. (v3.0)</p>
+         </div>
+      </div>
+    </footer>
+
+    <button id="theme-toggle" class="theme-toggle" aria-label="Toggle theme" title="Toggle theme">
+      <i class="fas fa-moon"></i>
+      <i class="fas fa-sun"></i>
+    </button>
+
+    <script src="/js/app.js" defer></script>
+</body>
+</html>
