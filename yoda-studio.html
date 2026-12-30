@@ -1,0 +1,300 @@
+<!--
+* Author:    Alimalp Kerem Uysal
+* Created:   30.12.2026
+* Version:   3.0 (2026 Overhaul)
+* 𝓚𝓮𝓻𝓮𝓶 𝓤𝔂𝓼𝓪𝓵
+-->
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="keywords" content="Yoda Studio, Kerem Uysal, 3B molekül görüntüleyici, ücretsiz PyMOL alternatifi, AlphaFold pLDDT, PDB viewer, mmCIF, elektrostatik potansiyel ESP, SASA, AutoDock Vina PDBQT, Kabsch hizalama, konformasyonel morphing, biyoinformatik, Python, PySide6, PyVista, 10.5281/zenodo.25729465">
+    <meta name="description" content="Yoda Studio v3.1: RCSB PDB, mmCIF ve AlphaFold DB (pLDDT), Elektrostatik Potansiyel (ESP), SASA, 2B PoseView etkileşim haritaları, AutoDock Vina PDBQT docking ve konformasyonel morphing sunan açık kaynaklı bilimsel masaüstü yazılımı.">
+    <meta name="author" content="Alimalp Kerem Uysal">
+    <title>Yoda Studio v3.1: Python ile Açık Kaynak 3B Biyomoleküler Görselleştirme ve Docking Platformu | Kerem Uysal</title>
+
+    <link rel="canonical" href="https://keremuysal.com/yoda-studio.html" />
+    <link rel="alternate" hreflang="tr" href="https://keremuysal.com/yoda-studio.html" />
+    <link rel="alternate" hreflang="en" href="https://keremuysal.com/en/yoda-studio.html" />
+    <link rel="alternate" hreflang="x-default" href="https://keremuysal.com/en/yoda-studio.html" />
+
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://keremuysal.com/yoda-studio.html" />
+    <meta property="og:title" content="Yoda Studio v3.1: Açık Kaynak 3B Biyomoleküler Görselleştirme, Docking ve Yörünge Analizi | Kerem Uysal" />
+    <meta property="og:description" content="Windows, macOS, Linux hazır paketleri, PyPI (pip install yoda-studio), GHCR Docker ve Zenodo DOI (10.5281/zenodo.25729465) ile ücretsiz açık kaynak PyMOL alternatifi." />
+    <meta property="og:image" content="https://keremuysal.com/img/blog/yoda-studio/yoda-studio-og.png" />
+    <meta property="og:image:width" content="1280" />
+    <meta property="og:image:height" content="640" />
+    <meta property="og:image:alt" content="Yoda Studio v3.1 3B Biyomoleküler Görselleştirme Platformu" />
+
+    <meta property="twitter:card" content="summary_large_image" />
+    <meta property="twitter:url" content="https://keremuysal.com/yoda-studio.html" />
+    <meta property="twitter:title" content="Yoda Studio v3.1: Açık Kaynak 3B Biyomoleküler Görselleştirme Platformu" />
+    <meta property="twitter:description" content="AlphaFold pLDDT, ESP/SASA, 2B PoseView haritaları, AutoDock Vina PDBQT docking, Kabsch 3B hizalama ve morphing tek Python masaüstü uygulamasında." />
+    <meta property="twitter:image" content="https://keremuysal.com/img/blog/yoda-studio/yoda-studio-og.png" />
+
+    <link type="image/x-icon" rel="shortcut icon" href="/img/galaktik.webp" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lobster&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <link rel="stylesheet" href="/css/style.css" />
+    <link rel="stylesheet" href="/css/blogcss.css" />
+
+    <script>
+      (function() {
+         const savedTheme = localStorage.getItem('theme');
+         const sysDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+         if (savedTheme === 'dark' || (!savedTheme && sysDark)) {
+            document.documentElement.setAttribute('data-theme', 'dark');
+         } else {
+            document.documentElement.setAttribute('data-theme', 'light');
+         }
+      })();
+    </script>
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "BlogPosting",
+          "mainEntityOfPage": { "@type": "WebPage", "@id": "https://keremuysal.com/yoda-studio.html" },
+          "headline": "Yoda Studio v3.1: Python ile Açık Kaynak 3B Biyomoleküler Görselleştirme, Docking ve Yörünge Analizi",
+          "description": "RCSB PDB, mmCIF, AlphaFold pLDDT, ESP/SASA, 2B PoseView etkileşim haritaları, AutoDock Vina PDBQT docking ve konformasyonel morphing sunan açık kaynaklı bilimsel masaüstü yazılımı.",
+          "image": [
+            "https://keremuysal.com/img/blog/yoda-studio/yoda-studio-og.png",
+            "https://keremuysal.com/img/blog/yoda-studio/yoda-studio-6lu7-3d-cartoon.png",
+            "https://keremuysal.com/img/blog/yoda-studio/yoda-studio-alphafold-plddt.png",
+            "https://keremuysal.com/img/blog/yoda-studio/yoda-studio-esp-surface.png"
+          ],
+          "author": {
+            "@type": "Person",
+            "name": "Alimalp Kerem Uysal",
+            "url": "https://keremuysal.com",
+            "sameAs": ["https://orcid.org/0009-0000-8173-4230", "https://github.com/keremuysal"]
+          },
+          "publisher": {
+            "@type": "Organization",
+            "name": "Kerem Uysal Blog",
+            "logo": { "@type": "ImageObject", "url": "https://keremuysal.com/img/galaktik.webp" }
+          },
+          "datePublished": "2026-12-30",
+          "dateModified": "2026-12-30"
+        },
+        {
+          "@type": "SoftwareApplication",
+          "name": "Yoda Studio",
+          "softwareVersion": "3.1.1",
+          "applicationCategory": "ScienceApplication",
+          "operatingSystem": "Windows, macOS, Linux",
+          "license": "https://opensource.org/licenses/MIT",
+          "isAccessibleForFree": true,
+          "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+          "codeRepository": "https://github.com/keremuysal/yoda-studio",
+          "installUrl": "https://pypi.org/project/yoda-studio/",
+          "downloadUrl": "https://github.com/keremuysal/yoda-studio/releases/tag/v3.1.0",
+          "identifier": "https://doi.org/10.5281/zenodo.25729465",
+          "sameAs": [
+            "https://keremuysal.github.io/yoda-studio/",
+            "https://www.techandlab.com/yoda-studio/",
+            "https://github.com/keremuysal/yoda-studio",
+            "https://pypi.org/project/yoda-studio/",
+            "https://doi.org/10.5281/zenodo.25729465"
+          ]
+        }
+      ]
+    }
+    </script>
+</head>
+<body>
+    <header>
+      <div class="container">
+          <div class="row">
+              <div class="brand-name">
+                  <a href="/" class="logo">Kerem Uysal</a>
+              </div>
+
+              <nav class="navbar">
+                  <ul>
+                      <li><a href="/">Anasayfa</a></li>
+                      <li><a href="/muzik.html">Müzik Portfolyo</a></li>
+                      <li><a href="/blog.html" class="active">Blog</a></li>
+                      <li><a href="/updates.html">Güncellemeler</a></li>
+                  </ul>
+              </nav>
+
+              <div class="header-right">
+                  <ul class="language">
+                      <li><a href="/en/yoda-studio.html">EN</a></li>
+                      <li><a href="/yoda-studio.html" class="active2">TR</a></li>
+                  </ul>
+                  <button class="hamburger" aria-label="Menüyü aç/kapat" aria-expanded="false">
+                      <i class="fas fa-bars"></i>
+                  </button>
+              </div>
+          </div>
+      </div>
+    </header>
+
+    <main>
+      <article id="blog-post">
+          <div class="container">
+              <div class="row">
+                  <div class="blog-content">
+                    <header class="blog-header">
+                        <h1>Yoda Studio v3.1: Python ile Açık Kaynak 3B Biyomoleküler Görselleştirme, Docking ve Yörünge Analizi</h1>
+                        <div class="blog-meta">
+                            <span><i class="far fa-calendar-alt"></i> 30 Aralık 2026</span>
+                            <span><i class="far fa-user"></i> Alimalp Kerem Uysal</span>
+                            <span><i class="fas fa-tag"></i> Biyoinformatik, Yapısal Biyoloji, Açık Kaynak, Python</span>
+                        </div>
+                    </header>
+
+                    <blockquote class="author-note">
+                        <p><strong>Yoda Studio</strong> tamamen açık kaynaklıdır (MIT Lisansı): <a href="https://github.com/keremuysal/yoda-studio" target="_blank" rel="noopener noreferrer"><strong>GitHub</strong></a> · <a href="https://pypi.org/project/yoda-studio/" target="_blank" rel="noopener noreferrer"><strong>PyPI (pip install yoda-studio)</strong></a> · <a href="https://keremuysal.github.io/yoda-studio/" target="_blank" rel="noopener noreferrer"><strong>Proje Sitesi</strong></a> · <a href="https://www.techandlab.com/yoda-studio/" target="_blank" rel="noopener noreferrer"><strong>Tech&amp;Lab</strong></a> · <a href="https://doi.org/10.5281/zenodo.25729465" target="_blank" rel="noopener noreferrer"><strong>Zenodo DOI: 10.5281/zenodo.25729465</strong></a></p>
+                    </blockquote>
+
+                    <figure style="margin: 24px 0; text-align: center;">
+                        <img src="/img/blog/yoda-studio/yoda-studio-3d-turntable.gif" alt="Yoda Studio 3B biyomoleküler görüntüleyicide SARS-CoV-2 Ana Proteaz 6LU7 dönen 3B Cartoon animasyonu" width="640" height="420" fetchpriority="high" style="max-width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--border-light);" />
+                        <figcaption style="font-size: 13px; color: var(--text-muted); margin-top: 8px;">Yoda Studio çekirdek motoruyla gerçek zamanlı üretilen SARS-CoV-2 Ana Proteaz (PDB: <code>6LU7</code>) 3B görünümü.</figcaption>
+                    </figure>
+
+                    <h2>Neden Yoda Studio'yu Geliştirdim?</h2>
+                    <p>Koç Üniversitesi Yapısal Biyoloji ve Yenilikçi İlaç Geliştirme Merkezi'ndeki (<strong>Kuybiigst-M</strong> — Dr. Hasan Demirci laboratuvarı) protein saflaştırma ve kristalizasyon araştırmalarım sırasında yapısal biyoloji araçlarının günlük iş akışındaki zorluklarını yakından deneyimledim. Bir proteinin AlphaFold modelini incelemek, elektrostatik potansiyelini (ESP) veya çözücü erişilebilirliğini (SASA) hesaplamak, 2B ligand etkileşim haritası çıkarmak, AutoDock Vina <code>.pdbqt</code> docking pozlarını görmek, 3B Kabsch hizalama yapmak ve 3B yazıcıya su geçirmez STL almak için çoğu zaman 4–5 farklı uygulama arasında gidip gelmek gerekiyor.</p>
+                    <p><strong>Yoda Studio</strong>; tüm bu bilimsel adımları <strong>PySide6</strong>, <strong>PyVista/VTK</strong>, <strong>NumPy</strong> ve <strong>SciPy</strong> ile tek bir hızlı, çevrimdışı çalışabilen, tamamen ücretsiz masaüstü uygulamasında ve Qt'den bağımsız Python kütüphanesinde (<code>yoda_core</code>) birleştiriyor.</p>
+
+                    <h2>Öne Çıkan Bilimsel Özellikler</h2>
+                    <ul>
+                        <li><strong>Çoklu Format &amp; AlphaFold DB:</strong> RCSB PDB (<code>.pdb</code>, <code>.cif</code>/mmCIF) ve EBI AlphaFold DB (UniProt ID) yapılarını yerel disk önbelleğiyle asenkron indirir; AlphaFold modellerinde otomatik 4 kademeli <code>pLDDT</code> güven renklendirmesini açar. Yapı veya aktif seçimleri <code>.pdb</code>, <code>.cif</code> ve <code>.sdf</code> olarak dışa aktarır.</li>
+                        <li><strong>Stüdyo 3B Görselleştirme &amp; Yüzey Analizi:</strong> Cartoon/Ribbon (protein <code>CA</code> ve DNA/RNA <code>C4'</code>), Ball &amp; Stick, Spacefill (VDW), Taubin yumuşatmalı Moleküler Yüzey, Wireframe; 5 gölgelendirici (Cinematic PBR, PyMOL Specular, Scientific Matte, Toon, Flat); <strong>cKDTree Elektrostatik Potansiyel (ESP)</strong> ve <strong>Fibonacci Küresi SASA/RSA</strong>.</li>
+                        <li><strong>AST Seçim Motoru &amp; 3B Cetvel:</strong> PyMOL benzeri uzaysal sorgular (<code>within 5.0 of organic</code>, <code>backbone</code>, <code>sidechain</code>), 3B sahneyle çift yönlü senkronize Dizi-Yapı Gezinti Çubuğu ve atomlar arası Mesafe, Bağ Açısı ve Dihedral/Torsiyon cetvelleri.</li>
+                        <li><strong>Etkileşimler, Docking &amp; SMILES-to-3B:</strong> Hidrojen bağları, tuz köprüleri, disülfitler ve &pi;-yığınlama tespiti; 2B PoseView tarzı vektörel SVG ligand etkileşim haritası; HTML/CSV/PDF raporları; AutoDock Vina <code>.pdbqt</code> poz görüntüleyici ve SMILES'tan 3B ligand üreteci.</li>
+                        <li><strong>Yörünge, Morphing, Hizalama &amp; BLAST:</strong> 256 MB LRU VTK önbellekli NMR/yörünge oynatıcısı, RMSD/Rg/RMSF/İkili Isı Haritası paneli, GIF/MP4 dışa aktarımı, Kabsch ön-hizalamalı konformasyonel morphing, iteratif Kabsch SVD 3B hizalama (TM-Score), Gotoh ikili &amp; UPGMA çoklu dizi hizalama ve iptal destekli NCBI BLAST istemcisi.</li>
+                        <li><strong>3B Baskı &amp; Çoklu Dil (i18n):</strong> Su geçirmezlik kontrollü STL/OBJ/PLY dışa aktarımı ve İngilizce/Türkçe anlık dil geçişi (297 çevrimdışı otomatik test ile doğrulanmış).</li>
+                    </ul>
+
+                    <h2>Gerçek 3B ve 2B Çıktılar</h2>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin: 20px 0;">
+                        <figure style="margin: 0;">
+                            <img src="/img/blog/yoda-studio/yoda-studio-6lu7-3d-cartoon.png" alt="Yoda Studio 3B render: SARS-CoV-2 Ana Proteaz 6LU7 gökkuşağı cartoon ve ligand" width="1280" height="760" loading="lazy" style="width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--border-light);" />
+                            <figcaption style="font-size: 12.5px; color: var(--text-muted); margin-top: 6px;"><strong>PDB 6LU7:</strong> Gökkuşağı N→C şerit ve organik ligand gösterimi.</figcaption>
+                        </figure>
+                        <figure style="margin: 0;">
+                            <img src="/img/blog/yoda-studio/yoda-studio-alphafold-plddt.png" alt="Yoda Studio AlphaFold DB P69905 otomatik pLDDT güven skoru renklendirmesi" width="1280" height="760" loading="lazy" style="width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--border-light);" />
+                            <figcaption style="font-size: 12.5px; color: var(--text-muted); margin-top: 6px;"><strong>AlphaFold P69905:</strong> Otomatik 4 kademeli pLDDT güven renklendirmesi.</figcaption>
+                        </figure>
+                        <figure style="margin: 0;">
+                            <img src="/img/blog/yoda-studio/yoda-studio-esp-surface.png" alt="Yoda Studio PDB 1CRN Taubin yumuşatmalı elektrostatik potansiyel ESP moleküler yüzey" width="1280" height="760" loading="lazy" style="width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--border-light);" />
+                            <figcaption style="font-size: 12.5px; color: var(--text-muted); margin-top: 6px;"><strong>PDB 1CRN ESP Yüzeyi:</strong> Taubin yumuşatmalı cKDTree Coulomb potansiyeli.</figcaption>
+                        </figure>
+                        <figure style="margin: 0;">
+                            <img src="/img/blog/yoda-studio/yoda-studio-2d-interactions.svg" alt="Yoda Studio 2B PoseView ligand etkileşim haritası SVG PDB 6LU7" width="1200" height="820" loading="lazy" style="width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--border-light); background: #0d1117;" />
+                            <figcaption style="font-size: 12.5px; color: var(--text-muted); margin-top: 6px;"><strong>2B PoseView Haritası (SVG):</strong> Hidrojen bağları ve hidrofobik cep temasları.</figcaption>
+                        </figure>
+                    </div>
+
+                    <h2>Kurulum ve İndirme</h2>
+                    <pre role="region" aria-label="Yoda Studio kurulum komutları" tabindex="0"><code># PyPI üzerinden tam masaüstü uygulaması (Windows / macOS / Linux):
+pip install "yoda-studio[gui]"
+yoda-studio
+
+# Yalnızca Qt-bağımsız çekirdek kütüphane (yoda_core):
+pip install yoda-studio
+
+# Resmi GitHub Packages Docker imajı (GHCR):
+docker pull ghcr.io/keremuysal/yoda-studio:3.1.0</code></pre>
+
+                    <div class="table-container">
+                        <table class="blog-table">
+                            <thead>
+                                <tr>
+                                    <th scope="col">Platform / Dağıtım</th>
+                                    <th scope="col">Bağlantı</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Windows (x64)</strong> — Hazır .exe ZIP</td>
+                                    <td><a href="https://github.com/keremuysal/yoda-studio/releases/download/v3.1.0/YodaStudio-v3.1.0-win64.zip" target="_blank" rel="noopener noreferrer">YodaStudio-v3.1.0-win64.zip (465 MB)</a></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>macOS (Apple Silicon)</strong> — .app Bundle</td>
+                                    <td><a href="https://github.com/keremuysal/yoda-studio/releases/download/v3.1.0/YodaStudio-v3.1.0-macos-arm64.zip" target="_blank" rel="noopener noreferrer">YodaStudio-v3.1.0-macos-arm64.zip (168 MB)</a></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Linux (x64)</strong> — tar.gz Arşivi</td>
+                                    <td><a href="https://github.com/keremuysal/yoda-studio/releases/download/v3.1.0/YodaStudio-v3.1.0-linux-x64.tar.gz" target="_blank" rel="noopener noreferrer">YodaStudio-v3.1.0-linux-x64.tar.gz (279 MB)</a></td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Akademik Arşiv (Zenodo DOI)</strong></td>
+                                    <td><a href="https://doi.org/10.5281/zenodo.25729465" target="_blank" rel="noopener noreferrer">10.5281/zenodo.25729465</a></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <h2>Akademik Atıf (BibTeX)</h2>
+                    <pre role="region" aria-label="Yoda Studio BibTeX atıf kodu" tabindex="0"><code>@software{uysal_2026_yodastudio,
+  author       = {Uysal, Alimalp Kerem},
+  title        = {Yoda Studio: Open-Source Biomolecular 3D Visualization, Structural Bioinformatics, Docking &amp; Trajectory Analysis Suite},
+  year         = 2026,
+  publisher    = {Zenodo},
+  version      = {v3.1.1},
+  doi          = {10.5281/zenodo.25729465},
+  url          = {https://doi.org/10.5281/zenodo.25729465}
+}</code></pre>
+
+                    <p style="display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px;">
+                        <a href="https://github.com/keremuysal/yoda-studio" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="padding: 10px 20px; font-size: 14px;"><i class="fab fa-github"></i> GitHub Reposunu İncele</a>
+                        <a href="https://keremuysal.github.io/yoda-studio/" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="padding: 10px 20px; font-size: 14px;"><i class="fas fa-globe"></i> Proje Web Sitesi</a>
+                        <a href="/blog.html" class="btn btn-primary" style="padding: 10px 20px; font-size: 14px;"><i class="fas fa-arrow-left"></i> Blog Listesine Dön</a>
+                    </p>
+
+                    <div style="margin-top: 40px; padding: 20px; background: var(--background-dark); border-radius: 8px; border: 1px solid var(--border-light);">
+                        <p style="margin: 0; font-size: 14px; color: var(--text-muted);">
+                            <strong>Yazar:</strong> Alimalp Kerem Uysal (<a href="https://orcid.org/0009-0000-8173-4230" target="_blank" rel="noopener noreferrer">ORCID: 0009-0000-8173-4230</a>) &nbsp;|&nbsp;
+                            <strong>İletişim:</strong> <a href="mailto:info@keremuysal.com">info@keremuysal.com</a>
+                        </p>
+                    </div>
+                  </div>
+              </div>
+          </div>
+      </article>
+    </main>
+
+    <footer>
+      <div class="container">
+         <div class="footer-logo">Kerem Uysal</div>
+         <div class="social">
+            <a href="https://github.com/keremuysal" aria-label="GitHub hesabım" target="_blank" rel="noopener noreferrer"><i class="fab fa-github"></i></a>
+            <a href="https://www.linkedin.com/in/akeremuysal" aria-label="LinkedIn hesabım" target="_blank" rel="noopener noreferrer"><i class="fab fa-linkedin"></i></a>
+            <a href="https://twitter.com/keremuysaljpg" aria-label="Twitter hesabım" target="_blank" rel="noopener noreferrer"><i class="fab fa-twitter"></i></a>
+            <a href="https://www.instagram.com/keremuysaljpg/" aria-label="Instagram hesabım" target="_blank" rel="noopener noreferrer"><i class="fab fa-instagram"></i></a>
+            <a href="https://www.youtube.com/keremuysal" aria-label="YouTube kanalım" target="_blank" rel="noopener noreferrer"><i class="fab fa-youtube"></i></a>
+         </div>
+         <div class="footer-links">
+            <a href="/updates.html">Site Güncellemeleri</a>
+            <a href="/sitemap.xml">Site Haritası</a>
+            <a href="/robots.txt">Robots.txt</a>
+         </div>
+         <div class="copyright">
+            <div class="renewable-container">
+               <img src="/img/100.webp" alt="Yenilenebilir Enerji" width="28" height="28" loading="lazy">
+               <span class="renewable-energy">Bu sitede %100 yenilenebilir enerji kullanılmaktadır.</span>
+            </div>
+            <p>© <span id="year">2026</span> | Kerem Uysal. Tüm hakları saklıdır. (v3.0)</p>
+         </div>
+      </div>
+    </footer>
+
+    <button id="theme-toggle" class="theme-toggle" aria-label="Temayı değiştir" title="Temayı değiştir">
+      <i class="fas fa-moon"></i>
+      <i class="fas fa-sun"></i>
+    </button>
+
+    <script src="/js/app.js" defer></script>
+</body>
+</html>

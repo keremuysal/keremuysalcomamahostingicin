@@ -1,23 +1,58 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://keremuysal.com/</loc>
-    <lastmod>2026-10-11T22:00:00+03:00</lastmod>
+    <lastmod>2026-12-30T20:45:00+03:00</lastmod>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://keremuysal.com/en/index.html</loc>
-    <lastmod>2026-10-11T22:00:00+03:00</lastmod>
+    <lastmod>2026-12-30T20:45:00+03:00</lastmod>
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://keremuysal.com/yoda-studio.html</loc>
+    <lastmod>2026-12-30T20:45:00+03:00</lastmod>
+    <priority>0.95</priority>
+    <image:image>
+      <image:loc>https://keremuysal.com/img/blog/yoda-studio/yoda-studio-og.png</image:loc>
+      <image:title>Yoda Studio v3.1 3B Biyomoleküler Görselleştirme Platformu</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://keremuysal.com/img/blog/yoda-studio/yoda-studio-6lu7-3d-cartoon.png</image:loc>
+      <image:title>SARS-CoV-2 Ana Proteaz 6LU7 3B Render — Yoda Studio</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://keremuysal.com/img/blog/yoda-studio/yoda-studio-alphafold-plddt.png</image:loc>
+      <image:title>AlphaFold P69905 pLDDT Renklendirmesi — Yoda Studio</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://keremuysal.com/img/blog/yoda-studio/yoda-studio-esp-surface.png</image:loc>
+      <image:title>Crambin 1CRN Elektrostatik Potansiyel ESP Yüzeyi — Yoda Studio</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://keremuysal.com/en/yoda-studio.html</loc>
+    <lastmod>2026-12-30T20:45:00+03:00</lastmod>
+    <priority>0.95</priority>
+    <image:image>
+      <image:loc>https://keremuysal.com/img/blog/yoda-studio/yoda-studio-og.png</image:loc>
+      <image:title>Yoda Studio v3.1 Open-Source 3D Biomolecular Viewer</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://keremuysal.com/img/blog/yoda-studio/yoda-studio-6lu7-3d-cartoon.png</image:loc>
+      <image:title>SARS-CoV-2 Main Protease 6LU7 3D Cartoon Render in Yoda Studio</image:title>
+    </image:image>
+  </url>
+  <url>
     <loc>https://keremuysal.com/blog.html</loc>
-    <lastmod>2026-12-29T23:40:00+03:00</lastmod>
+    <lastmod>2026-12-30T20:45:00+03:00</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://keremuysal.com/en/blog.html</loc>
-    <lastmod>2026-12-29T23:40:00+03:00</lastmod>
+    <lastmod>2026-12-30T20:45:00+03:00</lastmod>
     <priority>0.8</priority>
   </url>
   <url>
