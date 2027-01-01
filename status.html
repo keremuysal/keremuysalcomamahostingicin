@@ -727,12 +727,17 @@
             wrap.replaceChildren();
             if (!cfg) return;
             const isAiV32 = Boolean(cfg.vote_threshold || cfg.risk_scale);
+            const isRidge4h = Number(cfg.max_hold_bars) > 0 || String(cfg.vote_threshold || "").toUpperCase().includes("RIDGE");
+            const stopChipLabel = isRidge4h
+               ? ("Hard Stop: " + fmtNum(cfg.hard_stop_roi_pct ?? -20, 0) + "% ROI · TimeStop: " + fmtNum(cfg.max_hold_hours ?? (Number(cfg.max_hold_bars || 48) * 5 / 60), 0) + "s (" + (cfg.max_hold_bars || 48) + " bar)")
+               : ("Hard Stop: " + fmtNum(cfg.hard_stop_roi_pct ?? -45, 0) + "% ROI · Trail: +" + fmtNum(cfg.trail_activate_roi_pct ?? 40, 0) + "% ROI");
             const items = isAiV32 ? [
                { icon: "fa-lock", label: "Marjin: " + (cfg.margin_mode || "ISOLATED") },
                { icon: "fa-gauge-high", label: "Kaldıraç: " + cfg.leverage },
-               { icon: "fa-users", label: "Ensemble Oylama: " + cfg.vote_threshold + " Çoğunluk" },
+               { icon: "fa-users", label: isRidge4h ? ("Sinyal: " + cfg.vote_threshold) : ("Ensemble Oylama: " + cfg.vote_threshold + " Çoğunluk") },
                { icon: "fa-bolt", label: "Risk Scale: " + fmtNum(cfg.risk_scale, 1) + "x (Maks " + (cfg.max_concurrent_positions || 2) + " Poz.)" },
-               { icon: "fa-shield", label: "Hard Stop: " + fmtNum(cfg.hard_stop_roi_pct ?? -45, 0) + "% ROI · Trail: +" + fmtNum(cfg.trail_activate_roi_pct ?? 40, 0) + "% ROI" },
+               { icon: "fa-shield", label: stopChipLabel },
+               ...(cfg.maker_entry_enable ? [{ icon: "fa-handshake", label: "Giriş: Post-Only GTX Maker (+Taker FB)" }] : []),
                ...(Number(cfg.chop_er_min) > 0 ? [{ icon: "fa-filter", label: "Chop Filtresi: ER" + (cfg.chop_er_n || 144) + " ≥ " + fmtNum(cfg.chop_er_min, 2) }] : []),
                { icon: "fa-crosshairs", label: cfg.stop_order_type || "STOP_MARKET MARK_PRICE" },
                { icon: "fa-clock", label: "Mum Döngüsü: " + cfg.poll_interval_seconds + " sn (5M)" }
@@ -757,17 +762,19 @@
          function getEngineMeta(tr, ens, cfg) {
             const botVer = String((ens && ens.bot_version) || "");
             const engStr = String((tr && tr.engine) || "");
+            const isRidge = botVer.toUpperCase().includes("RIDGE") || engStr.toUpperCase().includes("RIDGE");
             const isV5 = botVer.toUpperCase().startsWith("V5") || engStr.toUpperCase().includes("V5");
-            const nUnits = Number((ens && ens.n_seeds) || (ens && Array.isArray(ens.seeds) && ens.seeds.length)) || (isV5 ? 5 : 2);
-            const voteThr = (ens && ens.vote_threshold) || (isV5 ? 3 : nUnits);
+            const nUnits = Number((ens && ens.n_seeds) || (ens && Array.isArray(ens.seeds) && ens.seeds.length)) || (isRidge ? 1 : (isV5 ? 5 : 2));
+            const voteThr = (ens && ens.vote_threshold) || (isRidge ? 1 : (isV5 ? 3 : nUnits));
             const voteLabel = (cfg && cfg.vote_threshold) || (voteThr + "/" + nUnits);
             return {
                isV5,
-               verTag: isV5 ? "V5" : "V3.2",
+               isRidge,
+               verTag: isRidge ? "v5.0" : (isV5 ? "V5" : "V3.2"),
                nUnits,
-               unitLabel: isV5 ? (nUnits + "-Mimari") : (nUnits + "-Seed"),
+               unitLabel: isRidge ? "Ridge106 4h" : (isV5 ? (nUnits + "-Mimari") : (nUnits + "-Seed")),
                voteLabel,
-               stackLabel: isV5 ? "LGBM × 3 + Transformer + TCN-GRU" : "LGBM + TCN-Attn + PPO"
+               stackLabel: isRidge ? "Frozen L2 Ridge (106-feat) + 4h TimeStop + GTX Maker" : (isV5 ? "LGBM × 3 + Transformer + TCN-GRU" : "LGBM + TCN-Attn + PPO")
             };
          }
 
